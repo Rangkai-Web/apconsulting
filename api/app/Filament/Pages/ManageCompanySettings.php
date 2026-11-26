@@ -209,7 +209,7 @@ class ManageCompanySettings extends Page implements HasForms
                                     ->content(new HtmlString('
                                         <div style="font-size: 0.82rem; line-height: 1.6; color: #94a3b8;">
                                             <strong>Izin Kemenkeu RI:</strong><br/>
-                                            <span style="color: #ffffff; font-weight: 600;">KIP-6592/IP.B/PJ/2020</span><br/><br/>
+                                            <span style="color: #ffffff; font-weight: 600;">KP.C/2026/13625</span><br/><br/>
                                             <strong>Keanggotaan Asosiasi:</strong><br/>
                                             <span style="color: #ffffff; font-weight: 600;">IKPI (Ikatan Konsultan Pajak Indonesia)</span><br/><br/>
                                             <strong>Legalitas Terdaftar:</strong><br/>

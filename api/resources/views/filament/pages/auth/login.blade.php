@@ -510,7 +510,7 @@
                         </div>
                         <div>
                             <div class="ap-badge-label">Izin Kemenkeu RI</div>
-                            <div class="ap-badge-val">KIP-6592/IP.B/PJ/2020</div>
+                            <div class="ap-badge-val">KP.C/2026/13625</div>
                         </div>
                     </div>
 

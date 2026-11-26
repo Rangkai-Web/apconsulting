@@ -1,5 +1,7 @@
 <template>
-  <main class="min-h-screen bg-white text-[#092F50] antialiased selection:bg-[#0869B2] selection:text-white">
+  <main
+    class="min-h-screen bg-white text-[#092F50] antialiased selection:bg-[#0869B2] selection:text-white"
+  >
     <AboutHero />
     <AboutPcg />
     <AboutVision />
@@ -37,9 +39,21 @@ useSeoMeta({
 useHead(() => ({
   link: [
     { rel: "canonical", href: canonicalUrl },
-    { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/about` },
-    { rel: "alternate", hreflang: "en", href: `${config.public.siteUrl}/about` },
-    { rel: "alternate", hreflang: "x-default", href: `${config.public.siteUrl}/about` },
+    {
+      rel: "alternate",
+      hreflang: "id",
+      href: `${config.public.siteUrl}/about`,
+    },
+    {
+      rel: "alternate",
+      hreflang: "en",
+      href: `${config.public.siteUrl}/about`,
+    },
+    {
+      rel: "alternate",
+      hreflang: "x-default",
+      href: `${config.public.siteUrl}/about`,
+    },
   ],
   script: [
     {
@@ -82,7 +96,7 @@ useHead(() => ({
                 "@type": "Person",
                 name: "Andry Phangkawira, S.E., Ak., BKP.",
                 jobTitle: "Partner & Licensed Tax Consultant",
-                identifier: "KIP-6592/IP.B/PJ/2020",
+                identifier: "KP.C/2026/13625",
                 sameAs: "https://www.linkedin.com/in/andry-phangkawira/",
                 image: `${config.public.siteUrl}/images/redesign/logo.webp`,
                 alumniOf: "Universitas",

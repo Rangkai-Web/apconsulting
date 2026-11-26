@@ -14,7 +14,7 @@ class TeamSeeder extends Seeder
                 'name' => 'Andry Phangkawira, S.E., Ak., BKP.',
                 'position' => 'Partner',
                 'photo' => 'https://www.apconsulting.id/images/team/andry.jpeg',
-                'bio' => 'Izin Praktik No. KIP-6592/IP.B/PJ/2020 · Anggota IKPI',
+                'bio' => 'Izin Praktik No. KP.C/2026/13625 · Anggota IKPI',
                 'linkedin_url' => 'https://www.linkedin.com/in/andry-phangkawira/',
                 'instagram_url' => null,
                 'sort_order' => 1,

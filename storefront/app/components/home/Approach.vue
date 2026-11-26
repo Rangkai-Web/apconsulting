@@ -43,7 +43,9 @@ const steps = computed(() => [
         <h2
           class="text-2xl sm:text-4xl font-semibold leading-[1.18] tracking-[-0.03em] text-[#092F50] mb-3"
         >
-          <span class="font-bold">{{ t("home.v3.approach.titleBold") }}</span>
+          <span class="font-bold"
+            >{{ t("home.v3.approach.titleBold") }}&nbsp;</span
+          >
           <span class="italic text-[#0869B2]">{{
             t("home.v3.approach.titleItalic")
           }}</span>

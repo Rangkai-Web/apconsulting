@@ -18,7 +18,13 @@ import { useCompanySettings } from "~/composables/useCompanySettings";
 
 const config = useRuntimeConfig();
 const { toSafeJsonLd } = useSeoText();
-const { email, phone, cleanWhatsappNumber, headOfficeAddress, branchOfficeAddress } = useCompanySettings();
+const {
+  email,
+  phone,
+  cleanWhatsappNumber,
+  headOfficeAddress,
+  branchOfficeAddress,
+} = useCompanySettings();
 const canonicalUrl = `${config.public.siteUrl}/`;
 
 // Comprehensive SEO Metadata
@@ -44,7 +50,11 @@ useHead(() => ({
     { rel: "canonical", href: canonicalUrl },
     { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/` },
     { rel: "alternate", hreflang: "en", href: `${config.public.siteUrl}/` },
-    { rel: "alternate", hreflang: "x-default", href: `${config.public.siteUrl}/` },
+    {
+      rel: "alternate",
+      hreflang: "x-default",
+      href: `${config.public.siteUrl}/`,
+    },
   ],
   script: [
     {
@@ -74,7 +84,9 @@ useHead(() => ({
               {
                 "@type": "PostalAddress",
                 name: "Head Office",
-                streetAddress: headOfficeAddress.value || "SUN Plaza, Jl. Meruya Ilir Raya No. 20",
+                streetAddress:
+                  headOfficeAddress.value ||
+                  "SUN Plaza, Jl. Meruya Ilir Raya No. 20",
                 addressCountry: "ID",
               },
               ...(branchOfficeAddress.value
@@ -92,7 +104,7 @@ useHead(() => ({
               "@type": "Person",
               name: "Andry Phangkawira, S.E., Ak., BKP.",
               jobTitle: "Partner & Licensed Tax Consultant",
-              identifier: "KIP-6592/IP.B/PJ/2020",
+              identifier: "KP.C/2026/13625",
               sameAs: "https://www.linkedin.com/in/andry-phangkawira/",
             },
             memberOf: {
@@ -108,7 +120,8 @@ useHead(() => ({
                   itemOffered: {
                     "@type": "Service",
                     name: "Jasa Perpajakan (Tax Services)",
-                    description: "Tax Compliance, Penelaahan Pajak (Tax Review), dan Pendampingan Pemeriksaan Pajak (Tax Audit).",
+                    description:
+                      "Tax Compliance, Penelaahan Pajak (Tax Review), dan Pendampingan Pemeriksaan Pajak (Tax Audit).",
                   },
                 },
                 {
@@ -116,7 +129,8 @@ useHead(() => ({
                   itemOffered: {
                     "@type": "Service",
                     name: "Jasa Payroll Outsourcing",
-                    description: "Administrasi HR, pendaftaran BPJS, penghitungan PPh 21, dan pembuatan e-Payslip.",
+                    description:
+                      "Administrasi HR, pendaftaran BPJS, penghitungan PPh 21, dan pembuatan e-Payslip.",
                   },
                 },
                 {
@@ -124,7 +138,8 @@ useHead(() => ({
                   itemOffered: {
                     "@type": "Service",
                     name: "Jasa Akuntansi (Accounting Services)",
-                    description: "Penyusunan Laporan Keuangan PT/CV/UMKM, Accounting Review, Internal Audit, dan Konsultasi Software.",
+                    description:
+                      "Penyusunan Laporan Keuangan PT/CV/UMKM, Accounting Review, Internal Audit, dan Konsultasi Software.",
                   },
                 },
               ],

@@ -63,9 +63,9 @@ const translations: Record<Locale, Record<string, string>> = {
       "Professional tax and accounting support, so you can focus on growing your business.",
     "home.v3.hero.cta": "Discuss your needs",
     "home.v3.hero.banner": "INTEGRITY. EXCELLENCE. TEAMWORK.",
-    "home.v3.hero.stat1Label": "Years of tax & accounting experience",
-    "home.v3.hero.stat2Label": "Active corporate & individual clients",
-    "home.v3.hero.stat3Label": "Tax returns (SPT) handled every year",
+    "home.v3.hero.stat1Label": "Journey",
+    "home.v3.hero.stat2Label": "Clients",
+    "home.v3.hero.stat3Label": "",
     "home.v3.hero.stat4Label": "Certified tax consultants",
 
     // Redesign Home - Services (Our Expertise)
@@ -99,6 +99,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.v3.sectors.item4": "Food & Beverage",
     "home.v3.sectors.item5": "Technology & Startups",
     "home.v3.sectors.item6": "Foreign-invested (PT PMA)",
+    "home.v3.sectors.item7": "Shipping and etc.",
 
     // Redesign Home - About
     "home.v3.about.eyebrow": "ABOUT AP CONSULTING",
@@ -199,7 +200,8 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.v3.cta.eyebrow": "LET’S TALK",
     "home.v3.cta.titlePrefix": "Ready to bring",
     "home.v3.cta.titleItalic": "clarity",
-    "home.v3.cta.titleSuffix": "to your tax and accounting?",
+    "home.v3.cta.titleSuffix":
+      "to your tax and accounting with more peace of mind?",
     "home.v3.cta.description":
       "Speak with our team to find out how AP Consulting can support your business compliance and growth in Indonesia.",
     "home.v3.cta.primaryBtn": "Schedule a consultation",
@@ -374,7 +376,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "about.whyChoose.ctaButton": "Start a conversation",
     "about.whyChoose.card1Title": "Licensed & Law-Abiding Practice",
     "about.whyChoose.card1Body":
-      "Registered tax consultants (IKPI) observing the latest Indonesian tax regulations with Practice License No. KIP-6592/IP.B/PJ/2020.",
+      "Registered tax consultants (IKPI) observing the latest Indonesian tax regulations with Practice License No. KP.C/2026/13625.",
     "about.whyChoose.card2Title": "Certified Tax Professionals",
     "about.whyChoose.card2Body":
       "Experienced and certified tax professionals dedicated to assisting corporate and individual clients with up-to-date tax laws.",
@@ -393,7 +395,7 @@ const translations: Record<Locale, Record<string, string>> = {
       "Meet the leadership and professionals behind AP Consulting — bringing hands-on tax experience, clear focus, and a shared commitment to your compliance.",
     "about.people.seeProfile": "See Profile",
     "about.people.licenseNote":
-      "Practice License No. KIP-6592/IP.B/PJ/2020 · IKPI Member",
+      "Practice License No. KP.C/2026/13625 · IKPI Member",
 
     // Services Hero
     "services.hero.eyebrow": "AP CONSULTING · OUR SERVICES",
@@ -672,16 +674,16 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Redesign Home - Hero
     "home.v3.hero.eyebrow": "AP CONSULTING · LAYANAN PAJAK & KONSULTASI",
-    "home.v3.hero.titleBold": "Pajak lebih jelas.",
+    "home.v3.hero.titleBold": "Pajak lebih mudah.",
     "home.v3.hero.titleMiddle": "Bawa bisnis Anda melangkah",
     "home.v3.hero.titleItalic": "maju dengan yakin.",
     "home.v3.hero.subtitle":
       "Dukungan perpajakan dan akuntansi profesional, agar Anda dapat fokus mengembangkan bisnis Anda.",
     "home.v3.hero.cta": "Diskusikan kebutuhan Anda",
     "home.v3.hero.banner": "INTEGRITAS. KEUNGGULAN. KERJA SAMA TIM.",
-    "home.v3.hero.stat1Label": "Tahun pengalaman di bidang pajak & akuntansi",
-    "home.v3.hero.stat2Label": "Klien badan usaha & perorangan aktif",
-    "home.v3.hero.stat3Label": "Pelaporan SPT yang ditangani setiap tahun",
+    "home.v3.hero.stat1Label": "Perjalanan",
+    "home.v3.hero.stat2Label": "Klien",
+    "home.v3.hero.stat3Label": "",
     "home.v3.hero.stat4Label": "Konsultan pajak bersertifikat",
 
     // Redesign Home - Services (Our Expertise)
@@ -716,6 +718,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.v3.sectors.item4": "Makanan & Minuman",
     "home.v3.sectors.item5": "Teknologi & Startup",
     "home.v3.sectors.item6": "Penanaman Modal Asing (PT PMA)",
+    "home.v3.sectors.item7": "Pelayaran, dan sebagainya",
 
     // Redesign Home - About
     "home.v3.about.eyebrow": "TENTANG AP CONSULTING",
@@ -817,7 +820,8 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.v3.cta.eyebrow": "MARI BERDISKUSI",
     "home.v3.cta.titlePrefix": "Siap menghadirkan",
     "home.v3.cta.titleItalic": "kejelasan",
-    "home.v3.cta.titleSuffix": "pada urusan pajak dan akuntansi Anda?",
+    "home.v3.cta.titleSuffix":
+      "pada urusan pajak dan akuntansi dengan lebih tenang?",
     "home.v3.cta.description":
       "Diskusikan dengan tim kami untuk mengetahui bagaimana AP Consulting dapat mendukung kepatuhan dan pertumbuhan bisnis Anda di Indonesia.",
     "home.v3.cta.primaryBtn": "Jadwalkan konsultasi",
@@ -993,7 +997,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "about.whyChoose.ctaButton": "Mulai percakapan",
     "about.whyChoose.card1Title": "Praktik Berlisensi & Taat Hukum",
     "about.whyChoose.card1Body":
-      "Konsultan pajak terdaftar (IKPI) yang mematuhi regulasi perpajakan Indonesia terbaru dengan Izin Praktik No. KIP-6592/IP.B/PJ/2020.",
+      "Konsultan pajak terdaftar (IKPI) yang mematuhi regulasi perpajakan Indonesia terbaru dengan Izin Praktik No. KP.C/2026/13625.",
     "about.whyChoose.card2Title": "Tim Profesional Bersertifikat",
     "about.whyChoose.card2Body":
       "Didukung konsultan pajak berpengalaman dan bersertifikat resmi dalam mendampingi kepatuhan klien korporasi maupun perorangan.",
@@ -1012,7 +1016,7 @@ const translations: Record<Locale, Record<string, string>> = {
       "Kenali pimpinan dan tim profesional di balik AP Consulting — menghadirkan pengalaman praktis perpajakan, fokus yang jelas, dan komitmen penuh untuk kepatuhan bisnis Anda.",
     "about.people.seeProfile": "Lihat Profil",
     "about.people.licenseNote":
-      "Izin Praktik No. KIP-6592/IP.B/PJ/2020 · Anggota IKPI",
+      "Izin Praktik No. KP.C/2026/13625 · Anggota IKPI",
 
     // Services Hero
     "services.hero.eyebrow": "AP CONSULTING · LAYANAN KAMI",

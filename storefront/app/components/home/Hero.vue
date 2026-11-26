@@ -12,12 +12,18 @@
       class="absolute inset-0 bg-gradient-to-r from-[#06233D]/96 via-[#083A63]/90 to-[#0869B2]/75 pointer-events-none"
     />
 
-    <div class="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+    <div
+      class="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20"
+    >
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center"
+      >
         <!-- Left Column: Copy & Primary Message -->
         <div class="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6">
           <!-- Eyebrow -->
-          <p class="animate-hero-badge text-[11px] font-bold tracking-[0.14em] uppercase text-[#B9DBF4]">
+          <p
+            class="animate-hero-badge text-[11px] font-bold tracking-[0.14em] uppercase text-[#B9DBF4]"
+          >
             {{ t("home.v3.hero.eyebrow") }}
           </p>
 
@@ -25,13 +31,18 @@
           <h1
             class="animate-hero-title text-[34px] sm:text-5xl lg:text-[62px] font-semibold leading-[1.1] tracking-[-0.03em] text-white"
           >
-            <span class="font-bold">{{ t("home.v3.hero.titleBold") }}</span><br />
+            <span class="font-bold">{{ t("home.v3.hero.titleBold") }}</span
+            ><br />
             {{ t("home.v3.hero.titleMiddle") }}<br />
-            <span class="font-bold italic text-[#B9E2FF]">{{ t("home.v3.hero.titleItalic") }}</span>
+            <span class="font-bold italic text-[#B9E2FF]">{{
+              t("home.v3.hero.titleItalic")
+            }}</span>
           </h1>
 
           <!-- Subtitle -->
-          <p class="animate-hero-desc text-[15px] sm:text-lg text-[#E1EFFA] leading-[1.6] max-w-[500px]">
+          <p
+            class="animate-hero-desc text-[15px] sm:text-lg text-[#E1EFFA] leading-[1.6] max-w-[500px]"
+          >
             {{ t("home.v3.hero.subtitle") }}
           </p>
 
@@ -49,7 +60,9 @@
 
         <!-- Right Column: Editorial Photo Composition -->
         <div class="animate-hero-image lg:col-span-5 flex flex-col">
-          <div class="relative overflow-hidden rounded-tr-[40px] sm:rounded-tr-[56px] rounded-tl-[4px] rounded-b-[4px] shadow-2xl">
+          <div
+            class="relative overflow-hidden rounded-tr-[40px] sm:rounded-tr-[56px] rounded-tl-[4px] rounded-b-[4px] shadow-2xl"
+          >
             <img
               src="/images/redesign/collaboration.webp"
               alt="AP Consulting team working together at laptops"
@@ -60,7 +73,9 @@
             <div
               class="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#0869B2] to-[#06477D] text-white"
             >
-              <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase">
+              <span
+                class="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase"
+              >
                 {{ t("home.v3.hero.banner") }}
               </span>
               <span class="text-lg sm:text-xl font-light leading-none">↗</span>
@@ -81,7 +96,9 @@
           :key="stat.labelKey"
           class="flex flex-col gap-1.5 sm:gap-2"
         >
-          <dd class="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-none tracking-[-0.02em] text-white tabular-nums">
+          <dd
+            class="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-none tracking-[-0.02em] text-white tabular-nums"
+          >
             {{ displayValues[idx] }}
           </dd>
           <dt class="text-xs sm:text-sm leading-[1.45] text-[#D3E0EC]">
@@ -102,9 +119,9 @@ const { t } = useLanguage();
 
 const statConfigs = [
   { target: 15, suffix: "+", labelKey: "home.v3.hero.stat1Label" },
-  { target: 50, suffix: "+", labelKey: "home.v3.hero.stat2Label" },
+  { target: 100, suffix: "+", labelKey: "home.v3.hero.stat2Label" },
   { target: 300, suffix: "+", labelKey: "home.v3.hero.stat3Label" },
-  { target: 8, suffix: "", labelKey: "home.v3.hero.stat4Label" },
+  { target: 5, suffix: "", labelKey: "home.v3.hero.stat4Label" },
 ];
 
 const { displayValues, start } = useCountUp(statConfigs, { duration: 1600 });
@@ -125,7 +142,7 @@ onMounted(() => {
           observer = null;
         }
       },
-      { rootMargin: "0px 0px -20px 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -20px 0px", threshold: 0.1 },
     );
     observer.observe(statsContainerRef.value);
   } else {
