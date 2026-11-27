@@ -169,6 +169,28 @@
               </svg>
               <span>{{ t("home.v3.sectors.item6") }}</span>
             </li>
+
+            <!-- 7. Shipping and etc. -->
+            <li class="flex items-center gap-4 py-4.5 sm:py-5 border-b border-[#DCE8F5] text-[15px] sm:text-[17px] font-semibold text-[#092F50] sm:col-span-2">
+              <svg
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#0869B2"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="shrink-0"
+              >
+                <path d="M2 20c1.5.8 3 .8 4.5 0s3-.8 4.5 0 3 .8 4.5 0 3-.8 4.5 0" />
+                <path d="M4 16.5l1.8-6h12.4l1.8 6H4z" />
+                <path d="M9 10.5V6.5h6v4" />
+                <path d="M12 3.5v3" />
+              </svg>
+              <span>{{ t("home.v3.sectors.item7") }}</span>
+            </li>
           </ul>
         </div>
       </div>
