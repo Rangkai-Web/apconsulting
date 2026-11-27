@@ -56,7 +56,7 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Redesign Home - Hero
     "home.v3.hero.eyebrow": "AP CONSULTING · TAX & CONSULTING SERVICES",
-    "home.v3.hero.titleBold": "Clearer taxes.",
+    "home.v3.hero.titleBold": "Easier taxes.",
     "home.v3.hero.titleMiddle": "Move your business",
     "home.v3.hero.titleItalic": "forward confidently.",
     "home.v3.hero.subtitle":
@@ -66,7 +66,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.v3.hero.stat1Label": "Journey",
     "home.v3.hero.stat2Label": "Clients",
     "home.v3.hero.stat3Label": "",
-    "home.v3.hero.stat4Label": "Certified tax consultants",
+    "home.v3.hero.stat4Label": "Certified Tax Consultants",
 
     // Redesign Home - Services (Our Expertise)
     "home.v3.services.eyebrow": "OUR EXPERTISE",
@@ -683,7 +683,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "home.v3.hero.stat1Label": "Perjalanan",
     "home.v3.hero.stat2Label": "Klien",
     "home.v3.hero.stat3Label": "",
-    "home.v3.hero.stat4Label": "Konsultan pajak bersertifikat",
+    "home.v3.hero.stat4Label": "Konsultan Pajak Bersertifikat",
 
     // Redesign Home - Services (Our Expertise)
     "home.v3.services.eyebrow": "KEAHLIAN KAMI",
