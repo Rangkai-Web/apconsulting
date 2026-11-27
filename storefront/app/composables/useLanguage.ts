@@ -331,10 +331,10 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // About Hero
     "about.hero.eyebrow": "ABOUT US · AP CONSULTING",
-    "about.hero.title1": "Law-abiding tax experts.",
-    "about.hero.title2": "Trusted partners in your growth.",
+    "about.hero.title1": "Licensed Tax Consultant.",
+    "about.hero.title2": "Certified Team, Trusted Partner for Your Business.",
     "about.hero.description":
-      "AP Consulting is a law-abiding taxation consultancy backed by a certified, experienced, and eclectic team in taxation and accountancy — helping corporate entities and individuals fulfill their tax obligations effectively.",
+      "AP Consulting is a licensed tax consultant supported by a team of certified, experienced, and diverse professionals in the fields of taxation and accounting — helping businesses and individuals meet their tax obligations effectively.",
     "about.hero.discoverBtn": "Discover our profile",
     "about.hero.teamBtn": "Meet our leadership",
     "about.hero.banner": "INTEGRITY. EXCELLENCE. TEAMWORK.",
@@ -951,10 +951,10 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // About Hero
     "about.hero.eyebrow": "TENTANG KAMI · AP CONSULTING",
-    "about.hero.title1": "Konsultan pajak taat hukum.",
-    "about.hero.title2": "Mitra tepercaya pertumbuhan Anda.",
+    "about.hero.title1": "Konsultan Pajak Berizin Resmi.",
+    "about.hero.title2": "Tim Bersertifikat, Mitra terpercaya bisnis Anda.",
     "about.hero.description":
-      "AP Consulting adalah kantor konsultan pajak berbasis hukum yang didukung tim bersertifikat, berpengalaman, dan profesional di bidang perpajakan serta akuntansi — membantu badan usaha maupun perorangan memenuhi kewajiban pajak secara efektif.",
+      "AP Consulting adalah konsultan perpajakan berizin resmi yang didukung oleh tim profesional bersertifikasi, berpengalaman, dan beragam di bidang perpajakan dan akuntansi — membantu badan usaha dan individu memenuhi kewajiban pajak mereka secara efektif.",
     "about.hero.discoverBtn": "Pelajari profil kami",
     "about.hero.teamBtn": "Kenali tim pimpinan",
     "about.hero.banner": "INTEGRITAS. KEUNGGULAN. KERJA SAMA TIM.",
