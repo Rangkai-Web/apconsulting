@@ -22,7 +22,7 @@
             </p>
 
             <h2 class="text-2xl sm:text-3xl lg:text-[36px] font-bold leading-[1.18] tracking-[-0.02em] text-white mb-3">
-              {{ t("home.v3.cta.titlePrefix") }} <span class="italic text-[#CFE6FA]">{{ t("home.v3.cta.titleItalic") }}</span> {{ t("home.v3.cta.titleSuffix") }}
+              {{ t("home.v3.cta.titlePrefix") }} <span v-if="t('home.v3.cta.titleItalic')" class="italic text-[#CFE6FA]">{{ t("home.v3.cta.titleItalic") }}</span><span v-if="t('home.v3.cta.titleSuffix')"> {{ t("home.v3.cta.titleSuffix") }}</span>
             </h2>
 
             <p class="text-[15px] leading-[1.65] text-white/85">

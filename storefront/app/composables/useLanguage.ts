@@ -198,10 +198,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Redesign Home - CTA
     "home.v3.cta.eyebrow": "LET’S TALK",
-    "home.v3.cta.titlePrefix": "Ready to bring",
-    "home.v3.cta.titleItalic": "clarity",
-    "home.v3.cta.titleSuffix":
-      "to your tax and accounting with more peace of mind?",
+    "home.v3.cta.titlePrefix": "Manage your tax and accounting",
+    "home.v3.cta.titleItalic": "with greater peace of mind.",
+    "home.v3.cta.titleSuffix": "",
     "home.v3.cta.description":
       "Speak with our team to find out how AP Consulting can support your business compliance and growth in Indonesia.",
     "home.v3.cta.primaryBtn": "Schedule a consultation",
@@ -818,10 +817,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Redesign Home - CTA
     "home.v3.cta.eyebrow": "MARI BERDISKUSI",
-    "home.v3.cta.titlePrefix": "Siap menghadirkan",
-    "home.v3.cta.titleItalic": "kejelasan",
-    "home.v3.cta.titleSuffix":
-      "pada urusan pajak dan akuntansi dengan lebih tenang?",
+    "home.v3.cta.titlePrefix": "Urus pajak dan akuntansi",
+    "home.v3.cta.titleItalic": "dengan lebih tenang.",
+    "home.v3.cta.titleSuffix": "",
     "home.v3.cta.description":
       "Diskusikan dengan tim kami untuk mengetahui bagaimana AP Consulting dapat mendukung kepatuhan dan pertumbuhan bisnis Anda di Indonesia.",
     "home.v3.cta.primaryBtn": "Jadwalkan konsultasi",
