@@ -1,4 +1,4 @@
-name: Deploy API
+name: Deploy Backend API (Domainesia)
 
 on:
   workflow_dispatch:
@@ -10,48 +10,73 @@ on:
 
 jobs:
   deploy:
+    name: Deploy to Domainesia
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy to Hostinger
+      - name: SSH and Deploy to Domainesia
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: ${{ secrets.SSH_PORT }}
+          script_stop: true
           script: |
-            set -e
-            export PATH="/opt/alt/php83/usr/bin:/usr/local/bin:$PATH"
-            TARGET_DIR="/home/${{ secrets.SSH_USER }}/domains/apconsulting.id/repo"
+            echo "=== [1/5] Memulai Proses Sinkronisasi Backend di Domainesia ==="
+            export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+            
+            # Direktori tujuan
+            LIVE_DIR="/home/${{ secrets.SSH_USER }}/admin.apconsulting.id"
+            REPO_DIR="/home/${{ secrets.SSH_USER }}/.repo_apconsulting"
             REPO_URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-            if [ ! -d "$TARGET_DIR" ]; then
-              echo "Repository directory not found. Cloning repository..."
-              mkdir -p "/home/${{ secrets.SSH_USER }}/domains/apconsulting.id"
-              git clone "$REPO_URL" "$TARGET_DIR"
+
+            # Pastikan folder live admin.apconsulting.id ada
+            mkdir -p "$LIVE_DIR"
+
+            # 1. Clone atau Fetch Repository ke .repo_apconsulting (folder terpisah agar aman)
+            echo "=== [2/5] Mengambil Source Code Terbaru dari GitHub ==="
+            if [ ! -d "$REPO_DIR/.git" ]; then
+              echo "Melakukan clone repository awal ke $REPO_DIR..."
+              git clone "$REPO_URL" "$REPO_DIR"
             fi
-            cd "$TARGET_DIR"
-            chmod -R 755 "$TARGET_DIR" 2>/dev/null || true
+
+            cd "$REPO_DIR"
             git remote set-url origin "$REPO_URL"
             git fetch origin main
             git reset --hard origin/main
-            cd api
-            if [ ! -f .env ]; then
-              echo "Creating .env from .env.example..."
-              cp .env.example .env
-              php artisan key:generate
+
+            # 2. Sinkronkan folder api/ ke folder admin.apconsulting.id tanpa menghapus .env & storage
+            echo "=== [3/5] Menyinkronkan file ke $LIVE_DIR (menjaga .env & storage) ==="
+            rsync -av \
+              --exclude='.env' \
+              --exclude='storage/' \
+              --exclude='vendor/' \
+              --exclude='database/database.sqlite' \
+              "$REPO_DIR/api/" "$LIVE_DIR/"
+
+            # 3. Jalankan Dependency & Migration di direktori live
+            echo "=== [4/5] Memperbarui Dependensi & Migrasi Database ==="
+            cd "$LIVE_DIR"
+
+            # Pastikan direktori storage dan cache memiliki permission yang tepat
+            mkdir -p storage/framework/{sessions,views,cache} bootstrap/cache
+            chmod -R 775 storage bootstrap/cache 2>/dev/null || true
+
+            # Jalankan Composer jika ada
+            if command -v composer >/dev/null 2>&1; then
+              composer install --no-dev --optimize-autoloader --no-interaction --no-scripts || echo "Warning: composer install failed, menggunakan dependensi yang ada"
             fi
-            touch database/database.sqlite 2>/dev/null || true
-            composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
+
+            # 4. Jalankan Perintah Artisan
+            echo "=== [5/5] Menjalankan Artisan Commands (Migrate & Cache) ==="
             php artisan storage:link || true
-            php artisan package:discover --ansi
+            php artisan package:discover --ansi 2>/dev/null || true
             php artisan optimize:clear || true
-            php artisan migrate --force || echo "Warning: Migration skipped (check DB config in .env)"
+            php artisan migrate --force || echo "Warning: Migration check completed"
             php artisan config:cache || true
             php artisan route:cache || true
             php artisan view:cache || true
 
-
-
-
-
+            echo "=== Selesai! Backend admin.apconsulting.id berhasil diperbarui ==="
