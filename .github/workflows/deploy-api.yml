@@ -94,4 +94,13 @@ jobs:
             $PHP_BIN artisan view:clear || true
             $PHP_BIN artisan cache:clear || true
 
+            # Restart proses LiteSpeed PHP agar memuat PHP 8.3 & konfigurasi terbaru
+            pkill -u "${{ secrets.SSH_USER }}" lsphp 2>/dev/null || true
+            touch "$LIVE_DIR/public/restart.txt" 2>/dev/null || true
+
+            # Verifikasi respon web server
+            echo "=== [Verifikasi Web Server] ==="
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -k "https://admin.apconsulting.id/login" || echo "curl_failed")
+            echo "HTTP Status admin.apconsulting.id/login: $HTTP_CODE"
+
             echo "=== Selesai! Backend admin.apconsulting.id berhasil diperbarui ==="
