@@ -467,6 +467,7 @@ useSeoMeta({
   description: () => pageData.value?.meta_description || (pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : ""),
   ogDescription: () => pageData.value?.meta_description || (pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : ""),
   ogImage: pageOgImage,
+  ogImageAlt: () => pageData.value?.og_image_alt || pageData.value?.title || "AP Consulting",
   ogUrl: canonicalUrl,
   twitterCard: "summary_large_image",
   twitterTitle: () => pageData.value?.meta_title || pageData.value?.title || "AP Consulting",
@@ -476,6 +477,9 @@ useSeoMeta({
 });
 
 useHead(() => ({
+  meta: [
+    ...(pageData.value?.keywords ? [{ name: "keywords", content: pageData.value.keywords }] : []),
+  ],
   link: [
     { rel: "canonical", href: canonicalUrl.value },
     { rel: "alternate", hreflang: "id", href: canonicalUrl.value },

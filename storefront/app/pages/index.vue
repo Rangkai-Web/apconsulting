@@ -33,6 +33,7 @@ const description = computed(() => homepageSeo.value?.homepage_meta_description 
 const canonicalUrl = computed(() => homepageSeo.value?.homepage_canonical_url || `${config.public.siteUrl}/`);
 const ogImage = computed(() => homepageSeo.value?.homepage_og_image || `${config.public.siteUrl}/images/redesign/logo.webp`);
 const ogImageAlt = computed(() => homepageSeo.value?.homepage_og_image_alt || "AP Consulting");
+const keywords = computed(() => homepageSeo.value?.homepage_keywords || "konsultan pajak, konsultan pajak jakarta barat, jasa pembukuan, spt tahunan");
 
 useSeoMeta({
   title,
@@ -40,6 +41,7 @@ useSeoMeta({
   description,
   ogDescription: description,
   ogImage,
+  ogImageAlt,
   ogUrl: canonicalUrl,
   twitterCard: "summary_large_image",
   twitterTitle: title,
@@ -48,6 +50,9 @@ useSeoMeta({
 });
 
 useHead(() => ({
+  meta: [
+    { name: "keywords", content: keywords.value },
+  ],
   link: [
     { rel: "canonical", href: canonicalUrl.value },
     { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/` },

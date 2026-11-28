@@ -268,6 +268,7 @@ useSeoMeta({
   description: pageDescription,
   ogDescription: pageDescription,
   ogImage: pageImage,
+  ogImageAlt: () => article.value?.cover_image_alt || pageTitle.value,
   ogUrl: canonicalUrl,
   ogType: "article",
   twitterCard: "summary_large_image",
