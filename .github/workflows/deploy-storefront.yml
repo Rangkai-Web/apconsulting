@@ -1,12 +1,12 @@
-name: Deploy Storefront
+name: Deploy Storefront (Legacy Hostinger)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "storefront/**"
-      - ".github/workflows/deploy-storefront.yml"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "storefront/**"
+  #     - ".github/workflows/deploy-storefront.yml"
 
 jobs:
   deploy:

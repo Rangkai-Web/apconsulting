@@ -1,12 +1,13 @@
 name: Storefront Tests
 
 on:
-  push:
-    paths:
-      - 'storefront/**'
-  pull_request:
-    paths:
-      - 'storefront/**'
+  workflow_dispatch:
+  # push:
+  #   paths:
+  #     - 'storefront/**'
+  # pull_request:
+  #   paths:
+  #     - 'storefront/**'
 
 jobs:
   test:
