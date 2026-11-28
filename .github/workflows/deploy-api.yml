@@ -91,6 +91,7 @@ jobs:
             $PHP_BIN artisan package:discover --ansi 2>/dev/null || true
             $PHP_BIN artisan migrate --force || true
             $PHP_BIN artisan db:seed --class=LandingPagesSeeder --force || true
+            $PHP_BIN artisan db:seed --class=ArticleSeeder --force || true
             $PHP_BIN artisan view:clear || true
             $PHP_BIN artisan cache:clear || true
 

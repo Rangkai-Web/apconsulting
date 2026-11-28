@@ -72,7 +72,11 @@ class LandingPageResource extends Resource
 
                                 TextInput::make('slug')
                                     ->label('Slug URL (Permanen)')
-                                    ->prefix('apconsulting.id/')
+                                    ->prefix(function () {
+                                        $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'https://apconsulting.id'));
+                                        $host = parse_url($frontendUrl, PHP_URL_HOST) ?: $frontendUrl;
+                                        return rtrim($host, '/') . '/';
+                                    })
                                     ->required()
                                     ->maxLength(255)
                                     ->unique(ignoreRecord: true)
@@ -260,7 +264,10 @@ class LandingPageResource extends Resource
                     ->label('Lihat Halaman')
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->color('gray')
-                    ->url(fn (LandingPage $record): string => url('/' . $record->slug))
+                    ->url(function (LandingPage $record): string {
+                        $frontendUrl = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'https://apconsulting.id')), '/');
+                        return $frontendUrl . '/' . $record->slug;
+                    })
                     ->openUrlInNewTab(),
 
                 EditAction::make(),

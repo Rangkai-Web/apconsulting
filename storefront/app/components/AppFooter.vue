@@ -200,11 +200,11 @@
     >
       <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-3">
         <p class="font-semibold text-white tracking-wide uppercase text-[11px] shrink-0">
-          {{ currentLocale === "en" ? "Service Locations" : "Wilayah Layanan Konsultan Pajak" }}
+          {{ currentLocale === "en" ? "Service Locations & Solutions" : "Wilayah Layanan & Solusi Pajak" }}
         </p>
         <span class="hidden sm:inline text-white/30 text-xs">|</span>
         <span class="text-[#8FB2D1] text-[11px]">
-          {{ currentLocale === "en" ? "Official tax consulting services across Jakarta & Tangerang areas" : "Layanan kantor konsultan pajak resmi area Jabodetabek" }}
+          {{ currentLocale === "en" ? "Official tax consulting services and solutions across Jakarta & Tangerang" : "Layanan kantor konsultan pajak dan pendampingan resmi area Jakarta & Tangerang" }}
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[#B8CFE4]">
@@ -335,10 +335,9 @@ const defaultLandingAreas = [
   { slug: "konsultan-pajak-di-alam-sutera-tangerang", label: "Alam Sutera Tangerang" },
   { slug: "jasa-konsultan-pajak-di-bsd-serpong-tangerang-selatan", label: "BSD Serpong Tangsel" },
   { slug: "konsultan-pajak-jakarta-selatan-terpercaya-18", label: "Jakarta Selatan" },
-  { slug: "konsultan-pajak-jakarta-pusat", label: "Jakarta Pusat" },
-  { slug: "konsultan-pajak-jakarta-timur", label: "Jakarta Timur" },
-  { slug: "konsultan-pajak-jakarta-utara", label: "Jakarta Utara" },
-  { slug: "konsultan-pajak-bekasi", label: "Bekasi" },
+  { slug: "rekomendasi-jasa-tax-consultant-di-jakarta-19", label: "Rekomendasi Tax Consultant" },
+  { slug: "jasa-pajak-jakarta-untuk-bisnis-dan-pribadi-14", label: "Pajak Bisnis & Pribadi" },
+  { slug: "jasa-pendampingan-pemeriksaan-pajak-terbaik-jakarta-13", label: "Pendampingan Pemeriksaan" },
 ];
 
 const apiBase = getApiBaseUrl();

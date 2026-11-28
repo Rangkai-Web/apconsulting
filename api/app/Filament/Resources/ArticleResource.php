@@ -117,7 +117,7 @@ class ArticleResource extends Resource
                                         Section::make('Optimasi SEO Google (ID)')
                                             ->description('Pengaturan meta title dan meta description khusus pencarian Google')
                                             ->icon('heroicon-o-magnifying-glass')
-                                            ->collapsed()
+                                            ->collapsible()
                                             ->schema([
                                                 TextInput::make('meta_title_id')
                                                     ->label('Meta Title (ID)')
@@ -179,7 +179,7 @@ class ArticleResource extends Resource
                                         Section::make('Google SEO Optimization (EN)')
                                             ->description('Custom meta title and meta description for international search engines')
                                             ->icon('heroicon-o-magnifying-glass')
-                                            ->collapsed()
+                                            ->collapsible()
                                             ->schema([
                                                 TextInput::make('meta_title_en')
                                                     ->label('Meta Title (EN)')
@@ -363,7 +363,10 @@ class ArticleResource extends Resource
                     ->label('Lihat di Web')
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->color('gray')
-                    ->url(fn (Article $record): string => url('/insight/' . ($record->slug_id ?: $record->id)))
+                    ->url(function (Article $record): string {
+                        $frontendUrl = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'https://apconsulting.id')), '/');
+                        return $frontendUrl . '/insight/' . ($record->slug_id ?: $record->id);
+                    })
                     ->openUrlInNewTab()
                     ->visible(fn (Article $record): bool => (bool) $record->is_published),
 

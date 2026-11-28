@@ -55,8 +55,13 @@ export default defineNuxtRouteMiddleware((to) => {
     return navigateTo(legacyArticleMap[lowerPath], { redirectCode: 301, external: false });
   }
 
-  // 3. Fallbacks for unlisted legacy article or service paths
+  // 3. Dynamic 301 redirect for all other legacy articles to their new clean /insight/<slug> URL
   if (lowerPath.startsWith("/article/detail/")) {
+    const rawSlug = lowerPath.replace(/^\/article\/detail\//, "");
+    const cleanSlug = rawSlug.replace(/--+/g, "-").replace(/^\/+|\/+$/g, "");
+    if (cleanSlug) {
+      return navigateTo(`/insight/${cleanSlug}`, { redirectCode: 301, external: false });
+    }
     return navigateTo("/insight", { redirectCode: 301, external: false });
   }
 

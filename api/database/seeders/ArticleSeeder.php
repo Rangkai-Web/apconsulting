@@ -9,7 +9,19 @@ class ArticleSeeder extends Seeder
 {
     public function run(): void
     {
-        $articles = [
+        $articles = [];
+        $jsonPath = database_path('data/legacy_articles.json');
+
+        if (file_exists($jsonPath)) {
+            $jsonContent = file_get_contents($jsonPath);
+            $parsed = json_decode($jsonContent, true);
+            if (is_array($parsed)) {
+                $articles = $parsed;
+            }
+        }
+
+        if (empty($articles)) {
+            $articles = [
             [
                 'title_id' => 'Usaha Baru Buka, Harus Langsung Bayar Pajak?',
                 'slug_id' => 'new-business-do-you-need-to-pay-tax-right-away',
@@ -65,8 +77,11 @@ class ArticleSeeder extends Seeder
                 'views_count' => 85,
             ],
         ];
+        }
 
         foreach ($articles as $article) {
+            unset($article['legacy_id']);
+
             Article::updateOrCreate(
                 ['slug_id' => $article['slug_id']],
                 $article
