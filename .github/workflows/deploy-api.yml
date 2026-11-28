@@ -60,23 +60,35 @@ jobs:
             echo "=== [4/5] Memperbarui Dependensi & Migrasi Database ==="
             cd "$LIVE_DIR"
 
+            # Deteksi PHP 8.3 binary jika default CLI masih versi lama
+            PHP_BIN="php"
+            if [ -f "/usr/local/bin/ea-php83" ]; then
+              PHP_BIN="/usr/local/bin/ea-php83"
+            elif [ -f "/opt/cpanel/ea-php83/root/usr/bin/php" ]; then
+              PHP_BIN="/opt/cpanel/ea-php83/root/usr/bin/php"
+            elif [ -f "/opt/alt/php83/usr/bin/php" ]; then
+              PHP_BIN="/opt/alt/php83/usr/bin/php"
+            fi
+            echo "Menggunakan PHP: $($PHP_BIN -v | head -n 1)"
+
             # Pastikan direktori storage dan cache memiliki permission yang tepat
             mkdir -p storage/framework/{sessions,views,cache} bootstrap/cache
             chmod -R 775 storage bootstrap/cache 2>/dev/null || true
 
             # Jalankan Composer jika ada
             if command -v composer >/dev/null 2>&1; then
-              composer install --no-dev --optimize-autoloader --no-interaction --no-scripts || echo "Warning: composer install failed, menggunakan dependensi yang ada"
+              $PHP_BIN $(which composer) install --no-dev --optimize-autoloader --no-interaction --no-scripts 2>/dev/null || composer install --no-dev --optimize-autoloader --no-interaction --no-scripts || echo "Warning: composer install failed, menggunakan dependensi yang ada"
             fi
 
             # 4. Jalankan Perintah Artisan
             echo "=== [5/5] Menjalankan Artisan Commands (Migrate & Cache) ==="
-            php artisan storage:link || true
-            php artisan package:discover --ansi 2>/dev/null || true
-            php artisan optimize:clear || true
-            php artisan migrate --force || echo "Warning: Migration check completed"
-            php artisan config:cache || true
-            php artisan route:cache || true
-            php artisan view:cache || true
+            $PHP_BIN artisan storage:link || true
+            $PHP_BIN artisan package:discover --ansi 2>/dev/null || true
+            $PHP_BIN artisan optimize:clear || true
+            $PHP_BIN artisan migrate --force
+            $PHP_BIN artisan db:seed --class=LandingPagesSeeder --force || true
+            $PHP_BIN artisan config:cache || true
+            $PHP_BIN artisan route:cache || true
+            $PHP_BIN artisan view:cache || true
 
             echo "=== Selesai! Backend admin.apconsulting.id berhasil diperbarui ==="
