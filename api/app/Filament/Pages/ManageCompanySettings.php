@@ -53,6 +53,12 @@ class ManageCompanySettings extends Page implements HasForms
             'social_facebook' => $settings['social_facebook'] ?? '',
             'social_twitter' => $settings['social_twitter'] ?? '',
             'social_youtube' => $settings['social_youtube'] ?? '',
+            'homepage_meta_title' => $settings['homepage_meta_title'] ?? 'AP Consulting — Tax & Consulting Services',
+            'homepage_meta_description' => $settings['homepage_meta_description'] ?? 'Kantor konsultan pajak berbasis hukum, akuntansi, dan payroll outsourcing profesional di Indonesia. Dikelola oleh konsultan berizin resmi Kemenkeu & anggota IKPI.',
+            'homepage_canonical_url' => $settings['homepage_canonical_url'] ?? 'https://apconsulting.id',
+            'homepage_keywords' => $settings['homepage_keywords'] ?? 'konsultan pajak, konsultan pajak jakarta, konsultan pajak tangerang, jasa spt tahunan, konsultan bisnis',
+            'homepage_og_image' => $settings['homepage_og_image'] ?? null,
+            'homepage_og_image_alt' => $settings['homepage_og_image_alt'] ?? 'AP Consulting — Tax & Business Advisory',
         ]);
     }
 
@@ -175,6 +181,54 @@ class ManageCompanySettings extends Page implements HasForms
                                     ->maxLength(255),
                             ])
                             ->columns(2),
+
+                        Section::make('SEO & Metadata Halaman Utama (Homepage)')
+                            ->description('Pengaturan meta tags, title, deskripsi, dan Open Graph untuk hasil pencarian Google & sosial media')
+                            ->icon('heroicon-o-magnifying-glass')
+                            ->schema([
+                                TextInput::make('homepage_meta_title')
+                                    ->label('Meta Title Halaman Utama')
+                                    ->placeholder('Contoh: AP Consulting — Tax & Consulting Services')
+                                    ->maxLength(70)
+                                    ->helperText('Disarankan 50-60 karakter untuk tampilan snippet optimal di Google Search.'),
+
+                                TextInput::make('homepage_canonical_url')
+                                    ->label('Canonical URL')
+                                    ->url()
+                                    ->placeholder('https://apconsulting.id')
+                                    ->helperText('URL kanonikal utama website (default: https://apconsulting.id).'),
+
+                                Textarea::make('homepage_meta_description')
+                                    ->label('Meta Description')
+                                    ->rows(3)
+                                    ->placeholder('Deskripsi ringkas yang muncul di bawah judul di hasil pencarian Google...')
+                                    ->maxLength(200)
+                                    ->helperText('Disarankan 140-160 karakter agar tidak terpotong di Google.')
+                                    ->columnSpan(2),
+
+                                TextInput::make('homepage_keywords')
+                                    ->label('Meta Keywords')
+                                    ->placeholder('konsultan pajak, konsultan pajak jakarta barat, jasa pembukuan, spt tahunan')
+                                    ->helperText('Pisahkan kata kunci dengan tanda koma (,).')
+                                    ->columnSpan(2),
+
+                                FileUpload::make('homepage_og_image')
+                                    ->label('Gambar Social Share (Open Graph / Twitter Card)')
+                                    ->disk('public_uploads')
+                                    ->directory('seo')
+                                    ->visibility('public')
+                                    ->image()
+                                    ->maxSize(2048)
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                    ->helperText('Rasio 1.91:1 (Rekomendasi: 1200x630 px, maks. 2MB) untuk thumbnail saat link dibagikan di WhatsApp/LinkedIn/Twitter.'),
+
+                                TextInput::make('homepage_og_image_alt')
+                                    ->label('Alt Text Gambar Social Share')
+                                    ->placeholder('AP Consulting — Kantor Konsultan Pajak & Bisnis')
+                                    ->maxLength(150)
+                                    ->helperText('Deskripsi alternatif gambar untuk aksesibilitas & Google Images.'),
+                            ])
+                            ->columns(2),
                     ])
                     ->columnSpan([
                         'default' => 1,
@@ -243,6 +297,8 @@ class ManageCompanySettings extends Page implements HasForms
             $group = str_starts_with($key, 'social_') ? 'social' : 'contact';
             if ($key === 'company_logo') {
                 $group = 'company';
+            } elseif (str_starts_with($key, 'homepage_') || str_starts_with($key, 'seo_')) {
+                $group = 'seo';
             }
 
             Setting::updateOrCreate(

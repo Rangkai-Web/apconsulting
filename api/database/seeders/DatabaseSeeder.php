@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             ServiceCategorySeeder::class,
             TeamSeeder::class,
             ArticleSeeder::class,
+            LandingPagesSeeder::class,
         ]);
     }
 }

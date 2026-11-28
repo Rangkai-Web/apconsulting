@@ -15,11 +15,22 @@ class SettingsController extends Controller
         $logoPath = $settings['company_logo'] ?? null;
         $logoUrl = $logoPath ? asset('uploads/' . $logoPath) : null;
 
+        $ogImagePath = $settings['homepage_og_image'] ?? null;
+        $ogImageUrl = $ogImagePath ? asset('uploads/' . $ogImagePath) : null;
+
         return response()->json([
             'status' => 'success',
             'data' => [
                 'company' => [
                     'logo' => $logoUrl,
+                ],
+                'seo' => [
+                    'homepage_meta_title' => $settings['homepage_meta_title'] ?? 'AP Consulting — Tax & Consulting Services',
+                    'homepage_meta_description' => $settings['homepage_meta_description'] ?? 'Kantor konsultan pajak berbasis hukum, akuntansi, dan payroll outsourcing profesional di Indonesia. Dikelola oleh konsultan berizin resmi Kemenkeu & anggota IKPI.',
+                    'homepage_canonical_url' => $settings['homepage_canonical_url'] ?? 'https://apconsulting.id',
+                    'homepage_keywords' => $settings['homepage_keywords'] ?? 'konsultan pajak, konsultan pajak jakarta, konsultan pajak tangerang, jasa spt tahunan, konsultan bisnis',
+                    'homepage_og_image' => $ogImageUrl,
+                    'homepage_og_image_alt' => $settings['homepage_og_image_alt'] ?? 'AP Consulting — Tax & Business Advisory',
                 ],
                 'contact' => [
                     'email' => $settings['contact_email'] ?? 'contact@apconsulting.id',

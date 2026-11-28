@@ -21,6 +21,14 @@ export interface SettingsData {
     tiktok?: string;
     threads?: string;
   };
+  seo?: {
+    homepage_meta_title?: string;
+    homepage_meta_description?: string;
+    homepage_canonical_url?: string;
+    homepage_keywords?: string;
+    homepage_og_image?: string;
+    homepage_og_image_alt?: string;
+  };
 }
 
 export function useCompanySettings() {
@@ -132,8 +140,11 @@ export function useCompanySettings() {
 
   const whatsappLink = computed(() => getWhatsappUrl());
 
+  const homepageSeo = computed(() => settings.value.seo || {});
+
   return {
     settings,
+    homepageSeo,
     logoUrl,
     email,
     phone,

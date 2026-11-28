@@ -122,7 +122,29 @@ class CompanyProfileApiTest extends TestCase
                     'company' => ['logo'],
                     'contact' => ['email', 'phone', 'whatsapp', 'address', 'maps_embed_url'],
                     'social' => ['linkedin', 'instagram', 'facebook', 'twitter', 'youtube'],
+                    'seo' => ['homepage_meta_title', 'homepage_meta_description', 'homepage_canonical_url', 'homepage_keywords'],
                 ],
+            ]);
+    }
+
+    public function test_can_fetch_landing_pages_and_detail_with_seo(): void
+    {
+        $response = $this->getJson('/api/landing-pages');
+        $response->assertStatus(200)
+            ->assertJsonStructure([
+                'status',
+                'data' => [
+                    '*' => ['id', 'title', 'h1', 'slug', 'area_name', 'meta_title', 'meta_description', 'canonical_url'],
+                ],
+            ]);
+
+        $detailResponse = $this->getJson('/api/landing-pages/konsultan-pajak-jakarta-barat');
+        $detailResponse->assertStatus(200)
+            ->assertJsonPath('data.slug', 'konsultan-pajak-jakarta-barat')
+            ->assertJsonPath('data.area_name', 'Jakarta Barat')
+            ->assertJsonStructure([
+                'status',
+                'data' => ['id', 'title', 'h1', 'slug', 'area_name', 'content', 'meta_title', 'meta_description', 'canonical_url', 'keywords', 'robots'],
             ]);
     }
 

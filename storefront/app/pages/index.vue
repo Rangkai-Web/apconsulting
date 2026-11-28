@@ -24,30 +24,32 @@ const {
   cleanWhatsappNumber,
   headOfficeAddress,
   branchOfficeAddress,
+  homepageSeo,
 } = useCompanySettings();
-const canonicalUrl = `${config.public.siteUrl}/`;
 
-// Comprehensive SEO Metadata
-const title = "AP Consulting — Tax & Consulting Services";
-const description =
-  "Kantor konsultan pajak berbasis hukum, akuntansi, dan payroll outsourcing profesional di Indonesia. Dikelola oleh konsultan berizin resmi Kemenkeu & anggota IKPI.";
+// Comprehensive SEO Metadata from Admin Panel / Fallback
+const title = computed(() => homepageSeo.value?.homepage_meta_title || "AP Consulting — Tax & Consulting Services");
+const description = computed(() => homepageSeo.value?.homepage_meta_description || "Kantor konsultan pajak berbasis hukum, akuntansi, dan payroll outsourcing profesional di Indonesia. Dikelola oleh konsultan berizin resmi Kemenkeu & anggota IKPI.");
+const canonicalUrl = computed(() => homepageSeo.value?.homepage_canonical_url || `${config.public.siteUrl}/`);
+const ogImage = computed(() => homepageSeo.value?.homepage_og_image || `${config.public.siteUrl}/images/redesign/logo.webp`);
+const ogImageAlt = computed(() => homepageSeo.value?.homepage_og_image_alt || "AP Consulting");
 
 useSeoMeta({
   title,
   ogTitle: title,
   description,
   ogDescription: description,
-  ogImage: `${config.public.siteUrl}/images/redesign/logo.webp`,
+  ogImage,
   ogUrl: canonicalUrl,
   twitterCard: "summary_large_image",
   twitterTitle: title,
   twitterDescription: description,
-  twitterImage: `${config.public.siteUrl}/images/redesign/logo.webp`,
+  twitterImage: ogImage,
 });
 
 useHead(() => ({
   link: [
-    { rel: "canonical", href: canonicalUrl },
+    { rel: "canonical", href: canonicalUrl.value },
     { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/` },
     { rel: "alternate", hreflang: "en", href: `${config.public.siteUrl}/` },
     {

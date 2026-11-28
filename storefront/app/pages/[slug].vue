@@ -242,11 +242,19 @@ const slug = computed(() => {
 
 const apiBase = getApiBaseUrl();
 
-// 1. Fetch from Database API
-const { data: apiResponse } = await safeUseFetch<{ data: any }>(
+// 1. Fetch Landing Page from Database API
+const { data: landingApiResponse } = await safeUseFetch<{ data: any }>(
+  () => `${apiBase}/landing-pages/${slug.value}`,
+  {
+    key: `landing-page-${slug.value}`,
+  }
+);
+
+// 2. Fetch Article fallback if not a landing page
+const { data: articleApiResponse } = await safeUseFetch<{ data: any }>(
   () => `${apiBase}/articles/${slug.value}?lang=${currentLocale.value}`,
   {
-    key: `root-slug-${slug.value}`,
+    key: `root-slug-article-${slug.value}`,
   }
 );
 
@@ -385,9 +393,31 @@ const fallbackPages: Record<string, any> = {
 };
 
 const pageData = computed(() => {
-  const dbData = apiResponse.value?.data;
-  if (dbData) {
-    const item = Array.isArray(dbData) ? dbData[0] : dbData;
+  // A. Priority: Landing Page from API
+  const landingData = landingApiResponse.value?.data;
+  if (landingData) {
+    const item = Array.isArray(landingData) ? landingData[0] : landingData;
+    return {
+      title: item.meta_title || `${item.title} | AP Consulting`,
+      h1: item.h1 || item.title,
+      breadcrumb: item.breadcrumb || item.area_name || item.title,
+      category: item.category || "Layanan Perpajakan & Akuntansi",
+      excerpt: item.excerpt,
+      content: item.content,
+      canonicalUrl: item.canonical_url || `${config.public.siteUrl}/${slug.value}`,
+      meta_title: item.meta_title,
+      meta_description: item.meta_description,
+      og_image: item.og_image,
+      og_image_alt: item.og_image_alt,
+      keywords: item.keywords,
+      robots: item.robots || "index, follow",
+    };
+  }
+
+  // B. Fallback: Article from API
+  const articleData = articleApiResponse.value?.data;
+  if (articleData) {
+    const item = Array.isArray(articleData) ? articleData[0] : articleData;
     return {
       title: item.meta_title || `${item.title} | AP Consulting`,
       h1: item.title,
@@ -396,16 +426,23 @@ const pageData = computed(() => {
       excerpt: item.meta_description || item.excerpt,
       content: item.content,
       canonicalUrl: item.canonical_url || `${config.public.siteUrl}/${slug.value}`,
+      meta_title: item.meta_title,
+      meta_description: item.meta_description,
+      og_image: item.og_image,
+      og_image_alt: item.og_image_alt,
+      keywords: item.keywords,
+      robots: item.robots || "index, follow",
     };
   }
 
-  // Fallback to legacy dictionary if available
+  // C. Fallback: Legacy predefined dictionary
   const s = slug.value || "";
   const fb = fallbackPages[s];
   if (fb) {
     return {
       ...fb,
       canonicalUrl: `${config.public.siteUrl}/${s}`,
+      robots: "index, follow",
     };
   }
 
@@ -422,18 +459,20 @@ if (!pageData.value) {
 }
 
 const canonicalUrl = computed(() => pageData.value?.canonicalUrl || `${config.public.siteUrl}/${slug.value}`);
+const pageOgImage = computed(() => pageData.value?.og_image || `${config.public.siteUrl}/images/redesign/logo.webp`);
 
 useSeoMeta({
-  title: () => pageData.value?.title || "AP Consulting",
-  ogTitle: () => pageData.value?.title || "AP Consulting",
-  description: () => pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : "",
-  ogDescription: () => pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : "",
-  ogImage: `${config.public.siteUrl}/images/redesign/logo.webp`,
+  title: () => pageData.value?.meta_title || pageData.value?.title || "AP Consulting",
+  ogTitle: () => pageData.value?.meta_title || pageData.value?.title || "AP Consulting",
+  description: () => pageData.value?.meta_description || (pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : ""),
+  ogDescription: () => pageData.value?.meta_description || (pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : ""),
+  ogImage: pageOgImage,
   ogUrl: canonicalUrl,
   twitterCard: "summary_large_image",
-  twitterTitle: () => pageData.value?.title || "AP Consulting",
-  twitterDescription: () => pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : "",
-  twitterImage: `${config.public.siteUrl}/images/redesign/logo.webp`,
+  twitterTitle: () => pageData.value?.meta_title || pageData.value?.title || "AP Consulting",
+  twitterDescription: () => pageData.value?.meta_description || (pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : ""),
+  twitterImage: pageOgImage,
+  robots: () => pageData.value?.robots || "index, follow",
 });
 
 useHead(() => ({
