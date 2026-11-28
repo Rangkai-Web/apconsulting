@@ -110,7 +110,7 @@
           >
             <img
               :src="resolveImageUrl(article.cover_image, '/images/redesign/article-featured.webp')"
-              :alt="article.title"
+              :alt="article.cover_image_alt || article.title"
               class="size-full object-cover"
             />
           </div>
@@ -178,6 +178,10 @@ interface ArticleDetail {
   excerpt: string;
   content: string;
   cover_image?: string;
+  cover_image_alt?: string;
+  meta_title?: string;
+  meta_description?: string;
+  canonical_url?: string;
   author_name?: string;
   read_time?: number;
   published_at?: string;
@@ -226,16 +230,32 @@ const formattedContent = computed(() => {
   );
 });
 
-const pageTitle = computed(() => (article.value?.title ? article.value.title : "Insight Detail"));
-const pageDescription = computed(() =>
-  article.value?.excerpt ? toPlainText(article.value.excerpt, 160) : "AP Consulting Article Insight"
-);
+const pageTitle = computed(() => {
+  if (article.value?.meta_title) {
+    return article.value.meta_title.includes("AP Consulting")
+      ? article.value.meta_title
+      : `${article.value.meta_title} | AP Consulting`;
+  }
+  return article.value?.title ? `${article.value.title} | AP Consulting` : "Insight Detail | AP Consulting";
+});
+
+const pageDescription = computed(() => {
+  if (article.value?.meta_description) {
+    return toPlainText(article.value.meta_description, 160);
+  }
+  return article.value?.excerpt ? toPlainText(article.value.excerpt, 160) : "AP Consulting Article Insight";
+});
+
 const pageImage = computed(() =>
   article.value?.cover_image
     ? resolveImageUrl(article.value.cover_image)
     : `${config.public.siteUrl}/images/redesign/logo.webp`
 );
+
 const canonicalUrl = computed(() => {
+  if (article.value?.canonical_url) {
+    return article.value.canonical_url;
+  }
   if (typeof window !== "undefined" && window.location?.origin) {
     return `${window.location.origin}/insight/${articleId.value}`;
   }

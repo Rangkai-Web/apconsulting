@@ -77,55 +77,73 @@ async function main() {
       lastmod: today,
       changefreq: "daily",
       priority: 1.0,
-      alternates: [
-        { hreflang: "id", href: `${siteUrl}/` },
-        { hreflang: "en", href: `${siteUrl}/` },
-        { hreflang: "x-default", href: `${siteUrl}/` },
-      ],
     },
     {
       loc: `${siteUrl}/services`,
       lastmod: today,
       changefreq: "weekly",
       priority: 0.9,
-      alternates: [
-        { hreflang: "id", href: `${siteUrl}/services` },
-        { hreflang: "en", href: `${siteUrl}/services` },
-        { hreflang: "x-default", href: `${siteUrl}/services` },
-      ],
     },
     {
       loc: `${siteUrl}/about`,
       lastmod: today,
       changefreq: "monthly",
       priority: 0.8,
-      alternates: [
-        { hreflang: "id", href: `${siteUrl}/about` },
-        { hreflang: "en", href: `${siteUrl}/about` },
-        { hreflang: "x-default", href: `${siteUrl}/about` },
-      ],
     },
     {
       loc: `${siteUrl}/insight`,
       lastmod: today,
       changefreq: "daily",
       priority: 0.8,
-      alternates: [
-        { hreflang: "id", href: `${siteUrl}/insight` },
-        { hreflang: "en", href: `${siteUrl}/insight` },
-        { hreflang: "x-default", href: `${siteUrl}/insight` },
-      ],
     },
     {
       loc: `${siteUrl}/contact`,
       lastmod: today,
       changefreq: "monthly",
       priority: 0.8,
-      alternates: [
-        { hreflang: "id", href: `${siteUrl}/contact` },
-        { hreflang: "en", href: `${siteUrl}/contact` },
-        { hreflang: "x-default", href: `${siteUrl}/contact` },
-      ],
+    },
+    // 7 Location & Service Landing Pages
+    {
+      loc: `${siteUrl}/konsultan-pajak-jakarta-barat`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      loc: `${siteUrl}/konsultan-pajak-di-alam-sutera-tangerang`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      loc: `${siteUrl}/jasa-konsultan-pajak-di-bsd-serpong-tangerang-selatan`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      loc: `${siteUrl}/konsultan-pajak-jakarta-selatan-terpercaya-18`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      loc: `${siteUrl}/rekomendasi-jasa-tax-consultant-di-jakarta-19`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      loc: `${siteUrl}/jasa-pajak-jakarta-untuk-bisnis-dan-pribadi-14`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
+    },
+    {
+      loc: `${siteUrl}/jasa-pendampingan-pemeriksaan-pajak-terbaik-jakarta-13`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: 0.8,
     },
   ];
 
@@ -133,7 +151,12 @@ async function main() {
   try {
     articleIdentifiers = await fetchAllArticleIdentifiers(apiBase);
   } catch (error) {
-    console.warn(`[generate-sitemap] Could not fetch articles, sitemap will only contain static routes: ${error.message}`);
+    console.warn(`[generate-sitemap] Could not fetch articles, sitemap will use static fallbacks: ${error.message}`);
+    articleIdentifiers = [
+      "new-business-do-you-need-to-pay-tax-right-away",
+      "padankan-nik-npwp",
+      "konsultan-pajak-spt-tahunan",
+    ];
   }
 
   const articleRoutes = articleIdentifiers.map((id) => ({

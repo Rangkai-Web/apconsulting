@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   srcDir: "app",
   compatibilityDate: "2026-06-19",
   devtools: { enabled: false },
-  ssr: false,
+  ssr: true,
   css: ["~/assets/css/main.css"],
   modules: [
     "@nuxt/ui",

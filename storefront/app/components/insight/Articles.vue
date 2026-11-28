@@ -216,38 +216,59 @@
           {{ t("insight.articles.articlesLabel") }})
         </p>
 
-        <div class="flex items-center gap-1.5">
-          <button
-            type="button"
-            class="size-8 flex items-center justify-center rounded-[2px] border border-[#DCE8F5] bg-white text-[#52687B] hover:border-[#0869B2] hover:text-[#0869B2] text-xs font-semibold disabled:opacity-40 cursor-pointer"
-            :disabled="currentPage <= 1"
-            @click="currentPage > 1 && currentPage--"
+        <nav class="flex items-center gap-1.5" aria-label="Pagination Navigation">
+          <NuxtLink
+            v-if="currentPage > 1"
+            :to="getPageUrl(currentPage - 1)"
+            class="size-8 flex items-center justify-center rounded-[2px] border border-[#DCE8F5] bg-white text-[#52687B] hover:border-[#0869B2] hover:text-[#0869B2] text-xs font-semibold transition-colors"
+            aria-label="Halaman Sebelumnya"
+            rel="prev"
           >
             &lt;
-          </button>
-          <button
-            v-for="page in lastPage"
-            :key="page"
-            type="button"
-            :class="[
-              'size-8 flex items-center justify-center rounded-[2px] text-xs font-bold transition-colors cursor-pointer',
-              currentPage === page
-                ? 'bg-[#0869B2] text-white'
-                : 'bg-white border border-[#DCE8F5] text-[#092F50] hover:border-[#0869B2] hover:text-[#0869B2]',
-            ]"
-            @click="currentPage = page"
+          </NuxtLink>
+          <span
+            v-else
+            class="size-8 flex items-center justify-center rounded-[2px] border border-[#DCE8F5] bg-white text-[#52687B] opacity-40 text-xs font-semibold cursor-not-allowed"
+            aria-disabled="true"
           >
-            {{ page }}
-          </button>
-          <button
-            type="button"
-            class="size-8 flex items-center justify-center rounded-[2px] border border-[#DCE8F5] bg-white text-[#52687B] hover:border-[#0869B2] hover:text-[#0869B2] text-xs font-semibold disabled:opacity-40 cursor-pointer"
-            :disabled="currentPage >= lastPage"
-            @click="currentPage < lastPage && currentPage++"
+            &lt;
+          </span>
+
+          <template v-for="page in lastPage" :key="page">
+            <NuxtLink
+              v-if="page !== currentPage"
+              :to="getPageUrl(page)"
+              class="size-8 flex items-center justify-center rounded-[2px] text-xs font-bold transition-colors bg-white border border-[#DCE8F5] text-[#092F50] hover:border-[#0869B2] hover:text-[#0869B2]"
+              :aria-label="`Menuju ke halaman ${page}`"
+            >
+              {{ page }}
+            </NuxtLink>
+            <span
+              v-else
+              class="size-8 flex items-center justify-center rounded-[2px] text-xs font-bold bg-[#0869B2] text-white"
+              aria-current="page"
+            >
+              {{ page }}
+            </span>
+          </template>
+
+          <NuxtLink
+            v-if="currentPage < lastPage"
+            :to="getPageUrl(currentPage + 1)"
+            class="size-8 flex items-center justify-center rounded-[2px] border border-[#DCE8F5] bg-white text-[#52687B] hover:border-[#0869B2] hover:text-[#0869B2] text-xs font-semibold transition-colors"
+            aria-label="Halaman Selanjutnya"
+            rel="next"
           >
             &gt;
-          </button>
-        </div>
+          </NuxtLink>
+          <span
+            v-else
+            class="size-8 flex items-center justify-center rounded-[2px] border border-[#DCE8F5] bg-white text-[#52687B] opacity-40 text-xs font-semibold cursor-not-allowed"
+            aria-disabled="true"
+          >
+            &gt;
+          </span>
+        </nav>
       </div>
     </div>
   </section>
@@ -284,13 +305,35 @@ interface ArticleMeta {
 }
 
 const { t, currentLocale } = useLanguage();
+const route = useRoute();
 const apiBase = getApiBaseUrl();
 const { categories: serviceCategories } = useServiceCategories();
 
-const selectedCategoryKey = ref("");
-const searchInput = ref("");
+const initialPage = computed(() => {
+  const p = Number(route.query.page);
+  return Number.isInteger(p) && p > 0 ? p : 1;
+});
+
+const selectedCategoryKey = ref(typeof route.query.category === "string" ? route.query.category : "");
+const searchInput = ref(typeof route.query.search === "string" ? route.query.search : "");
 const debouncedSearch = refDebounced(searchInput, 400);
-const currentPage = ref(1);
+const currentPage = ref(initialPage.value);
+
+watch(
+  () => route.query.page,
+  (newPage) => {
+    const p = Number(newPage);
+    currentPage.value = Number.isInteger(p) && p > 0 ? p : 1;
+  }
+);
+
+const getPageUrl = (page: number) => {
+  const query: Record<string, string | number> = {};
+  if (selectedCategoryKey.value) query.category = selectedCategoryKey.value;
+  if (debouncedSearch.value) query.search = debouncedSearch.value;
+  if (page > 1) query.page = page;
+  return { path: "/insight", query };
+};
 
 const categoryList = computed(() => {
   const allObj = {

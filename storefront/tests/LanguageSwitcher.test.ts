@@ -8,7 +8,7 @@ describe('LanguageSwitcher', () => {
     const button = wrapper.find('[data-testid="language-switcher-button"]')
     expect(button.exists()).toBe(true)
     expect(button.text()).toContain('EN')
-    expect(wrapper.find('img').attributes('src')).toBe('/images/icon/UnitedFlagIcon.svg')
+    expect(wrapper.find('img').attributes('src')).toBe('/images/redesign/flag-uk.png')
   })
 
   it('opens dropdown when clicked and updates language', async () => {
@@ -26,6 +26,6 @@ describe('LanguageSwitcher', () => {
     await idOption.trigger('click')
 
     expect(button.text()).toContain('ID')
-    expect(wrapper.find('img').attributes('src')).toBe('/images/icon/IndonesiaFlagIcon.svg')
+    expect(wrapper.find('img').attributes('src')).toBe('/images/redesign/flag-id.png')
   })
 })

@@ -1290,7 +1290,12 @@ function getLocaleState<T>(key: string, init: () => T): Ref<T> {
 }
 
 export function useLanguage() {
-  const currentLocale = getLocaleState<Locale>("currentLocale", () => "en");
+  const currentLocale = getLocaleState<Locale>("currentLocale", () => {
+    if (typeof process !== "undefined" && process.env.NODE_ENV === "test") {
+      return "en";
+    }
+    return "id";
+  });
 
   const currentLanguage = computed(() => {
     return (

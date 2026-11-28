@@ -9,6 +9,7 @@ describe('Home Sectors', () => {
     expect(text).toContain('INDUSTRIES WE SERVE')
     expect(text).toContain('Experience across your industry')
     expect(text).toContain('Your data stays confidential')
+    expect(text).toContain('Shipping and etc.')
   })
 })
 

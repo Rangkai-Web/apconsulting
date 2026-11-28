@@ -113,6 +113,25 @@ class ArticleResource extends Resource
                                             ->required()
                                             ->fileAttachmentsDisk('public_uploads')
                                             ->fileAttachmentsDirectory('articles/content'),
+
+                                        Section::make('Optimasi SEO Google (ID)')
+                                            ->description('Pengaturan meta title dan meta description khusus pencarian Google')
+                                            ->icon('heroicon-o-magnifying-glass')
+                                            ->collapsed()
+                                            ->schema([
+                                                TextInput::make('meta_title_id')
+                                                    ->label('Meta Title (ID)')
+                                                    ->placeholder('Contoh: Panduan Pajak 2026 Terlengkap | AP Consulting')
+                                                    ->maxLength(70)
+                                                    ->helperText('Panjang ideal 50-60 karakter. Jika dikosongkan, otomatis menggunakan Judul Artikel.'),
+
+                                                Textarea::make('meta_description_id')
+                                                    ->label('Meta Description (ID)')
+                                                    ->placeholder('Deskripsi ringkas yang menarik klik di hasil pencarian Google...')
+                                                    ->rows(2)
+                                                    ->maxLength(160)
+                                                    ->helperText('Panjang ideal 140-160 karakter. Jika dikosongkan, otomatis menggunakan Excerpt.'),
+                                            ]),
                                     ]),
 
                                 // TAB 2: ENGLISH TRANSLATION
@@ -156,6 +175,25 @@ class ArticleResource extends Resource
                                             ->label('Article Content (EN)')
                                             ->fileAttachmentsDisk('public_uploads')
                                             ->fileAttachmentsDirectory('articles/content'),
+
+                                        Section::make('Google SEO Optimization (EN)')
+                                            ->description('Custom meta title and meta description for international search engines')
+                                            ->icon('heroicon-o-magnifying-glass')
+                                            ->collapsed()
+                                            ->schema([
+                                                TextInput::make('meta_title_en')
+                                                    ->label('Meta Title (EN)')
+                                                    ->placeholder('Example: Comprehensive Tax Guide | AP Consulting')
+                                                    ->maxLength(70)
+                                                    ->helperText('Recommended 50-60 characters. Defaults to Article Title if left blank.'),
+
+                                                Textarea::make('meta_description_en')
+                                                    ->label('Meta Description (EN)')
+                                                    ->placeholder('Concise summary that appears in search engine snippet...')
+                                                    ->rows(2)
+                                                    ->maxLength(160)
+                                                    ->helperText('Recommended 140-160 characters. Defaults to Short Excerpt if left blank.'),
+                                            ]),
                                     ]),
                             ]),
                     ])
@@ -209,6 +247,25 @@ class ArticleResource extends Resource
                                     ->maxSize(2048)
                                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                     ->helperText('Maks. 2MB. Resolusi ideal: 1200x675 px (JPG, PNG, WEBP).'),
+
+                                TextInput::make('cover_image_alt')
+                                    ->label('Alt Text Gambar (SEO Image)')
+                                    ->placeholder('Deskripsi gambar untuk Google Images & aksesibilitas...')
+                                    ->maxLength(150)
+                                    ->helperText('Membantu gambar artikel terindeks di Google Images dan ramah pembaca layar.'),
+                            ]),
+
+                        // 3. Pengaturan Canonical & URL
+                        Section::make('Pengaturan Canonical (SEO Advance)')
+                            ->description('Pengaturan rel="canonical" artikel')
+                            ->icon('heroicon-o-link')
+                            ->collapsed()
+                            ->schema([
+                                TextInput::make('canonical_url')
+                                    ->label('Custom Canonical URL')
+                                    ->placeholder('https://apconsulting.id/insight/original-slug')
+                                    ->url()
+                                    ->helperText('Kosongkan untuk canonical otomatis ke URL artikel ini. Isi hanya jika artikel ini dipublikasikan ulang dari sumber luar.'),
                             ]),
 
                         // 3. Atribusi & Penulis
