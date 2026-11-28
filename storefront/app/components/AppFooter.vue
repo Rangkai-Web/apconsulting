@@ -194,6 +194,32 @@
       </div>
     </div>
 
+    <!-- Wilayah Layanan / Coverage Area SEO Section -->
+    <div
+      class="relative z-10 mx-auto mt-10 max-w-[1240px] border-t border-white/10 pt-7 text-xs"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-3">
+        <p class="font-semibold text-white tracking-wide uppercase text-[11px] shrink-0">
+          {{ currentLocale === "en" ? "Service Locations" : "Wilayah Layanan Konsultan Pajak" }}
+        </p>
+        <span class="hidden sm:inline text-white/30 text-xs">|</span>
+        <span class="text-[#8FB2D1] text-[11px]">
+          {{ currentLocale === "en" ? "Official tax consulting services across Jakarta & Tangerang areas" : "Layanan kantor konsultan pajak resmi area Jabodetabek" }}
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[#B8CFE4]">
+        <NuxtLink
+          v-for="area in landingAreas"
+          :key="area.slug"
+          :to="`/${area.slug}`"
+          class="hover:text-white hover:underline transition-colors flex items-center gap-1.5"
+        >
+          <span class="text-[#66B8FF] text-[10px]">📍</span>
+          <span>{{ area.label }}</span>
+        </NuxtLink>
+      </div>
+    </div>
+
     <!-- Licensed Tax Consultants Credential Bar (from Client v3 + Official SIKOP Kemenkeu Data) -->
     <div
       class="relative z-20 mx-auto mt-12 flex max-w-[1240px] flex-wrap items-center justify-between gap-4 border-t border-white/15 py-5 text-xs sm:text-[13px] text-[#B8CFE4]"
@@ -264,6 +290,7 @@ import { ref, computed } from "vue";
 import { useLanguage } from "~/composables/useLanguage";
 import { useCompanySettings } from "~/composables/useCompanySettings";
 import { useServiceCategories } from "~/composables/useServiceCategories";
+import { getApiBaseUrl, safeUseFetch } from "~/utils/api";
 
 const { t, currentLocale } = useLanguage();
 const { categories } = useServiceCategories();
@@ -301,5 +328,38 @@ const footerServices = computed(() => {
       }));
   }
   return [];
+});
+
+const defaultLandingAreas = [
+  { slug: "konsultan-pajak-jakarta-barat", label: "Jakarta Barat" },
+  { slug: "konsultan-pajak-di-alam-sutera-tangerang", label: "Alam Sutera Tangerang" },
+  { slug: "jasa-konsultan-pajak-di-bsd-serpong-tangerang-selatan", label: "BSD Serpong Tangsel" },
+  { slug: "konsultan-pajak-jakarta-selatan-terpercaya-18", label: "Jakarta Selatan" },
+  { slug: "konsultan-pajak-jakarta-pusat", label: "Jakarta Pusat" },
+  { slug: "konsultan-pajak-jakarta-timur", label: "Jakarta Timur" },
+  { slug: "konsultan-pajak-jakarta-utara", label: "Jakarta Utara" },
+  { slug: "konsultan-pajak-bekasi", label: "Bekasi" },
+];
+
+const apiBase = getApiBaseUrl();
+const { data: landingApiResponse } = safeUseFetch<{ data: any[] }>(
+  () => `${apiBase}/landing-pages`,
+  {
+    key: "footer-landing-pages",
+  }
+);
+
+const landingAreas = computed(() => {
+  if (
+    landingApiResponse?.value?.data &&
+    Array.isArray(landingApiResponse.value.data) &&
+    landingApiResponse.value.data.length > 0
+  ) {
+    return landingApiResponse.value.data.map((item: any) => ({
+      slug: item.slug,
+      label: item.area_name || item.breadcrumb || item.title,
+    }));
+  }
+  return defaultLandingAreas;
 });
 </script>
