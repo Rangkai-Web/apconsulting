@@ -58,15 +58,13 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
-            # 2. Sinkronkan folder api/ ke folder admin.apconsulting.id tanpa menghapus .env, storage, & .htaccess
-            echo "=== [3/5] Menyinkronkan file ke $LIVE_DIR (menjaga .env, storage, & .htaccess) ==="
+            # 2. Sinkronkan folder api/ ke folder admin.apconsulting.id tanpa menghapus .env & storage
+            echo "=== [3/5] Menyinkronkan file ke $LIVE_DIR (menjaga .env & storage) ==="
             rsync -av \
               --exclude='.env' \
               --exclude='storage/' \
               --exclude='vendor/' \
               --exclude='database/database.sqlite' \
-              --exclude='.htaccess' \
-              --exclude='public/.htaccess' \
               "$REPO_DIR/api/" "$LIVE_DIR/"
 
             # 3. Jalankan Dependency & Migration di direktori live
