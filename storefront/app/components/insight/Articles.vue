@@ -306,24 +306,38 @@ interface ArticleMeta {
 
 const { t, currentLocale } = useLanguage();
 const route = useRoute();
+const router = useRouter();
 const apiBase = getApiBaseUrl();
 const { categories: serviceCategories } = useServiceCategories();
 
-const initialPage = computed(() => {
-  const p = Number(route.query.page);
+const getValidPage = (val: unknown): number => {
+  const p = Number(val);
   return Number.isInteger(p) && p > 0 ? p : 1;
-});
+};
 
 const selectedCategoryKey = ref(typeof route.query.category === "string" ? route.query.category : "");
 const searchInput = ref(typeof route.query.search === "string" ? route.query.search : "");
 const debouncedSearch = refDebounced(searchInput, 400);
-const currentPage = ref(initialPage.value);
+const currentPage = ref(getValidPage(route.query.page));
 
+// Sync from route.query whenever URL changes (e.g. back/forward navigation or pagination NuxtLinks)
 watch(
-  () => route.query.page,
-  (newPage) => {
-    const p = Number(newPage);
-    currentPage.value = Number.isInteger(p) && p > 0 ? p : 1;
+  () => route.query,
+  (newQuery) => {
+    const p = getValidPage(newQuery.page);
+    if (currentPage.value !== p) {
+      currentPage.value = p;
+    }
+
+    const cat = typeof newQuery.category === "string" ? newQuery.category : "";
+    if (selectedCategoryKey.value !== cat) {
+      selectedCategoryKey.value = cat;
+    }
+
+    const s = typeof newQuery.search === "string" ? newQuery.search : "";
+    if (searchInput.value !== s) {
+      searchInput.value = s;
+    }
   }
 );
 
@@ -353,18 +367,32 @@ const categoryList = computed(() => {
 });
 
 const selectCategory = (apiKey: string) => {
+  if (selectedCategoryKey.value === apiKey && currentPage.value === 1) return;
   selectedCategoryKey.value = apiKey;
   currentPage.value = 1;
+
+  const query: Record<string, string | number> = {};
+  if (apiKey) query.category = apiKey;
+  if (debouncedSearch.value) query.search = debouncedSearch.value;
+  router.push({ path: "/insight", query });
 };
 
 const resetFilters = () => {
   selectedCategoryKey.value = "";
   searchInput.value = "";
   currentPage.value = 1;
+  router.push({ path: "/insight" });
 };
 
-watch([selectedCategoryKey, debouncedSearch], () => {
-  currentPage.value = 1;
+watch(debouncedSearch, (newSearch) => {
+  const currentSearchInQuery = typeof route.query.search === "string" ? route.query.search : "";
+  if (newSearch !== currentSearchInQuery) {
+    currentPage.value = 1;
+    const query: Record<string, string | number> = {};
+    if (selectedCategoryKey.value) query.category = selectedCategoryKey.value;
+    if (newSearch) query.search = newSearch;
+    router.push({ path: "/insight", query });
+  }
 });
 
 const { data: apiResponse, pending } = safeUseFetch<{
@@ -382,6 +410,7 @@ const { data: apiResponse, pending } = safeUseFetch<{
   },
   {
     key: "articles-list",
+    getCachedData: () => undefined,
     watch: [currentLocale, currentPage, selectedCategoryKey, debouncedSearch],
   }
 );

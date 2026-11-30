@@ -81,7 +81,7 @@ useHead(() => ({
             url: config.public.siteUrl,
             logo: `${config.public.siteUrl}/images/redesign/logo.webp`,
             image: `${config.public.siteUrl}/images/redesign/office.webp`,
-            description,
+            description: description.value,
             email: email.value || "contact@apconsulting.id",
             telephone: phone.value || "+6285754172217",
             priceRange: "$$",

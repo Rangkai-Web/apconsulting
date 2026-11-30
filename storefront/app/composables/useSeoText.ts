@@ -19,13 +19,38 @@ function decodeHtmlEntities(text: string): string {
 const LINE_SEPARATOR = String.fromCharCode(0x2028);
 const PARAGRAPH_SEPARATOR = String.fromCharCode(0x2029);
 
+function unwrapRefs(val: unknown): unknown {
+  if (val && typeof val === "object") {
+    // If it's a Vue ref / computed ref
+    if ("value" in val && (val as any).__v_isRef) {
+      return unwrapRefs((val as any).value);
+    }
+    if (Array.isArray(val)) {
+      return val.map(unwrapRefs);
+    }
+  }
+  return val;
+}
+
 function toSafeJsonLd(value: unknown): string {
-  return JSON.stringify(value)
-    .split("<").join("\\u003c")
-    .split(">").join("\\u003e")
-    .split("&").join("\\u0026")
-    .split(LINE_SEPARATOR).join("\\u2028")
-    .split(PARAGRAPH_SEPARATOR).join("\\u2029");
+  try {
+    const serialized = JSON.stringify(unwrapRefs(value), (_key, val) => {
+      if (val && typeof val === "object" && "value" in val && (val.__v_isRef || val._isRef)) {
+        return val.value;
+      }
+      return val;
+    });
+
+    return serialized
+      .split("<").join("\\u003c")
+      .split(">").join("\\u003e")
+      .split("&").join("\\u0026")
+      .split(LINE_SEPARATOR).join("\\u2028")
+      .split(PARAGRAPH_SEPARATOR).join("\\u2029");
+  } catch (error) {
+    console.error("[toSafeJsonLd] Failed to serialize JSON-LD:", error);
+    return "{}";
+  }
 }
 
 export function useSeoText() {
