@@ -43,19 +43,33 @@ export function buildSitemapXml(urls, options = {}) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtmlNs}>\n${entries}\n</urlset>\n`;
 }
 
+const EXCLUDED_DUPLICATE_SLUGS = new Set([
+  "new-business-do-you-need-to-pay-tax-right-away",
+  "padankan-nik-npwp",
+  "konsultan-pajak-spt-tahunan",
+]);
+
 async function fetchAllArticleIdentifiers(apiBase) {
   const identifiers = [];
+  const seen = new Set();
   let page = 1;
   let hasMore = true;
 
   while (hasMore) {
-    const response = await fetch(`${apiBase}/articles?page=${page}`);
+    const response = await fetch(`${apiBase}/articles?lang=id&per_page=100&page=${page}`);
     if (!response.ok) {
       throw new Error(`Failed to fetch articles page ${page}: ${response.status}`);
     }
     const body = await response.json();
     if (Array.isArray(body.data)) {
-      identifiers.push(...body.data.map((article) => article.slug || article.id));
+      for (const article of body.data) {
+        const id = String(article.slug || article.id || "").trim();
+        if (!id || EXCLUDED_DUPLICATE_SLUGS.has(id.toLowerCase()) || seen.has(id.toLowerCase())) {
+          continue;
+        }
+        seen.add(id.toLowerCase());
+        identifiers.push(id);
+      }
     }
     hasMore = Boolean(body.meta?.has_more || (body.meta?.last_page && page < body.meta.last_page));
     page += 1;
@@ -153,9 +167,9 @@ async function main() {
   } catch (error) {
     console.warn(`[generate-sitemap] Could not fetch articles, sitemap will use static fallbacks: ${error.message}`);
     articleIdentifiers = [
-      "new-business-do-you-need-to-pay-tax-right-away",
-      "padankan-nik-npwp",
-      "konsultan-pajak-spt-tahunan",
+      "usaha-baru-buka-harus-langsung-bayar-pajak",
+      "padankan-nik-dan-npwp-sebelum-akhir-tahun-2023",
+      "konsultan-pajak-spt-tahunan-tangerang-jadi-solusi-pintar-untuk-pajak-anda",
     ];
   }
 
@@ -168,14 +182,6 @@ async function main() {
 
   const allRoutes = [...staticRoutes, ...articleRoutes];
   const xml = buildSitemapXml(allRoutes);
-
-  // Write to both .output/public (if exists) and app/public (static source)
-  try {
-    await writeFile(resolve(publicDir, "sitemap.xml"), xml, "utf-8");
-    console.log(`[generate-sitemap] Wrote app/public/sitemap.xml with ${allRoutes.length} URLs.`);
-  } catch (e) {
-    console.warn(`[generate-sitemap] Could not write to app/public: ${e.message}`);
-  }
 
   try {
     await writeFile(resolve(outputDir, "sitemap.xml"), xml, "utf-8");

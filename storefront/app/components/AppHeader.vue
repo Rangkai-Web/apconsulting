@@ -38,7 +38,8 @@
         </NuxtLink>
       </nav>
 
-      <div class="hidden items-center gap-4 md:flex">
+      <div class="hidden items-center gap-3 lg:gap-4 md:flex">
+        <LanguageSwitcher direction="down" variant="light" />
         <NuxtLink
           to="/contact"
           class="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#0869B2] hover:bg-[#075997] text-white text-sm font-bold rounded-[2px] transition-all duration-200 shadow-sm"
@@ -48,7 +49,8 @@
         </NuxtLink>
       </div>
 
-      <div class="flex items-center gap-3 md:hidden">
+      <div class="flex items-center gap-2.5 md:hidden">
+        <LanguageSwitcher direction="down" variant="light" />
         <button
           type="button"
           data-testid="hamburger-button"

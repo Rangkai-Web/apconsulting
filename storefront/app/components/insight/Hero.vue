@@ -16,19 +16,39 @@
     />
 
     <div
-      class="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20"
+      class="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16"
     >
+      <!-- Page Header (Dedicated H1 for /insight) -->
+      <div
+        class="mb-8 sm:mb-10 pb-6 border-b border-white/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+      >
+        <div>
+          <p
+            class="animate-hero-badge text-[11px] font-bold tracking-[0.14em] uppercase text-[#B9DBF4] mb-2"
+          >
+            {{ t("insight.hero.eyebrow") }}
+          </p>
+          <h1
+            class="animate-hero-title text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-[-0.03em] text-white"
+          >
+            {{ currentLocale === "en" ? "Tax Insights" : "Insight Pajak" }}
+          </h1>
+        </div>
+        <p class="text-sm sm:text-[15px] text-[#E1EFFA] max-w-[440px] leading-relaxed">
+          {{
+            currentLocale === "en"
+              ? "Tax regulatory updates, compliance guidance, and practical articles from AP Consulting."
+              : "Pembaruan regulasi perpajakan, panduan kepatuhan, dan artikel praktis dari AP Consulting."
+          }}
+        </p>
+      </div>
+
       <div
         class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center"
       >
         <!-- Left Column: Featured Article Editorial -->
         <div class="lg:col-span-7 flex flex-col items-start gap-4 sm:gap-5">
           <div class="animate-hero-badge flex flex-wrap items-center gap-3">
-            <span
-              class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#B9DBF4]"
-            >
-              {{ t("insight.hero.eyebrow") }}
-            </span>
             <span
               class="px-2.5 py-0.5 rounded-[2px] bg-[#0869B2] text-white text-[10px] font-bold tracking-[0.12em] uppercase"
             >
@@ -40,11 +60,11 @@
             :to="featuredHref"
             class="animate-hero-title group block focus:outline-none"
           >
-            <h1
-              class="text-[28px] sm:text-4xl lg:text-[46px] font-bold leading-[1.15] tracking-[-0.025em] text-white group-hover:text-[#B9E2FF] transition-colors line-clamp-3"
+            <h2
+              class="text-2xl sm:text-3xl lg:text-[36px] font-bold leading-[1.2] tracking-[-0.025em] text-white group-hover:text-[#B9E2FF] transition-colors line-clamp-3"
             >
               {{ featuredArticle?.title || t("insight.hero.title") }}
-            </h1>
+            </h2>
           </NuxtLink>
 
           <p
@@ -122,6 +142,7 @@ import {
   formatDate,
   safeUseFetch,
 } from "~/utils/api";
+import { filterPublicArticles } from "~/utils/articles";
 
 interface ArticleItem {
   id: number;
@@ -138,18 +159,20 @@ const { t, currentLocale } = useLanguage();
 const apiBase = getApiBaseUrl();
 
 const { data: apiResponse } = safeUseFetch<{ data: ArticleItem[] }>(
-  () => `${apiBase}/articles?lang=${currentLocale.value}&per_page=1`,
+  () => `${apiBase}/articles?lang=${currentLocale.value}&per_page=5`,
   {
     key: "insight-featured-hero",
     watch: [currentLocale],
   }
 );
 
-const featuredArticle = computed(() => apiResponse.value?.data?.[0] || null);
+const featuredArticle = computed(
+  () => filterPublicArticles(apiResponse.value?.data || [])[0] || null
+);
 const featuredHref = computed(() =>
   featuredArticle.value
     ? `/insight/${featuredArticle.value.slug}`
-    : "/insight/new-business-do-you-need-to-pay-tax-right-away"
+    : "/insight/usaha-baru-buka-harus-langsung-bayar-pajak"
 );
 </script>
 

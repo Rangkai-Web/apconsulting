@@ -105,6 +105,43 @@
               v-html="pageData.content"
             />
 
+            <!-- General Tax Information Disclaimer (when rendering article fallback) -->
+            <div
+              v-if="pageData.isArticle"
+              class="mt-8 p-4 sm:p-5 bg-[#F4F9FE] border border-[#DCE8F5] rounded-[2px] flex items-start gap-3 text-xs sm:text-[13px] text-[#52687B] leading-relaxed"
+              role="note"
+            >
+              <UIcon name="i-heroicons-information-circle" class="size-5 text-[#0869B2] shrink-0 mt-0.5" />
+              <p>
+                <strong class="font-semibold text-[#092F50]">Disclaimer:</strong>
+                Informasi ini bersifat umum dan bukan nasihat pajak untuk kasus tertentu.
+              </p>
+            </div>
+
+            <!-- Structured FAQ Section (when landing page content has no inline FAQ section) -->
+            <div
+              v-if="!pageData.isArticle && extractedFaqs.length === 0 && activeFaqs.length > 0"
+              class="mt-12 pt-8 border-t border-[#DCE8F5]"
+            >
+              <h2 class="text-xl sm:text-2xl font-bold text-[#092F50] mb-5">
+                FAQ — Pertanyaan Seputar {{ pageData.breadcrumb || pageData.category }}
+              </h2>
+              <div class="space-y-4">
+                <div
+                  v-for="(faq, idx) in activeFaqs"
+                  :key="idx"
+                  class="p-5 bg-[#FAFCFF] border border-[#DCE8F5] rounded-[2px]"
+                >
+                  <h3 class="text-sm sm:text-base font-bold text-[#092F50] mb-2">
+                    {{ faq.question }}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#4E6B85] leading-relaxed">
+                    {{ faq.answer }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <!-- Lead Consultant Credibility Box -->
             <div class="mt-12 p-6 sm:p-8 bg-[#F4F9FE] border border-[#DCE8F5] rounded-[2px]">
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -230,11 +267,15 @@ import { useRoute } from "vue-router";
 import { useLanguage } from "~/composables/useLanguage";
 import { useSeoText } from "~/composables/useSeoText";
 import { getApiBaseUrl, safeUseFetch } from "~/utils/api";
+import { extractFaqsFromHtml } from "~/utils/articles";
 
 const route = useRoute();
 const config = useRuntimeConfig();
 const { currentLocale } = useLanguage();
 const { toSafeJsonLd, toPlainText } = useSeoText();
+const siteUrl = (config.public.siteUrl || "https://apconsulting.id")
+  .replace(/\/+$/, "")
+  .replace("://www.", "://");
 
 const slug = computed(() => {
   return Array.isArray(route.params.slug) ? route.params.slug[0] : route.params.slug;
@@ -448,19 +489,22 @@ const pageData = computed(() => {
   if (landingData) {
     const item = Array.isArray(landingData) ? landingData[0] : landingData;
     return {
+      isArticle: false,
       title: item.meta_title || `${item.title} | AP Consulting`,
       h1: item.h1 || item.title,
       breadcrumb: item.breadcrumb || item.area_name || item.title,
       category: item.category || "Layanan Perpajakan & Akuntansi",
       excerpt: item.excerpt,
       content: item.content,
-      canonicalUrl: item.canonical_url || `${config.public.siteUrl}/${slug.value}`,
+      canonicalUrl: (item.canonical_url || `${siteUrl}/${slug.value}`).replace("://www.", "://"),
       meta_title: item.meta_title,
       meta_description: item.meta_description,
       og_image: item.og_image,
       og_image_alt: item.og_image_alt,
       keywords: item.keywords,
       robots: item.robots || "index, follow",
+      published_at: item.published_at || item.created_at,
+      updated_at: item.updated_at,
     };
   }
 
@@ -469,19 +513,23 @@ const pageData = computed(() => {
   if (articleData) {
     const item = Array.isArray(articleData) ? articleData[0] : articleData;
     return {
+      isArticle: true,
       title: item.meta_title || `${item.title} | AP Consulting`,
       h1: item.title,
       breadcrumb: item.title,
       category: item.category_label || item.category || "Layanan Perpajakan",
       excerpt: item.meta_description || item.excerpt,
       content: item.content,
-      canonicalUrl: item.canonical_url || `${config.public.siteUrl}/${slug.value}`,
+      canonicalUrl: (item.canonical_url || `${siteUrl}/${slug.value}`).replace("://www.", "://"),
       meta_title: item.meta_title,
       meta_description: item.meta_description,
       og_image: item.og_image,
       og_image_alt: item.og_image_alt,
       keywords: item.keywords,
       robots: item.robots || "index, follow",
+      published_at: item.published_at,
+      updated_at: item.updated_at,
+      author_name: item.author_name,
     };
   }
 
@@ -491,7 +539,8 @@ const pageData = computed(() => {
   if (fb) {
     return {
       ...fb,
-      canonicalUrl: `${config.public.siteUrl}/${s}`,
+      isArticle: false,
+      canonicalUrl: `${siteUrl}/${s}`,
       robots: "index, follow",
     };
   }
@@ -508,8 +557,36 @@ if (!pageData.value) {
   });
 }
 
-const canonicalUrl = computed(() => pageData.value?.canonicalUrl || `${config.public.siteUrl}/${slug.value}`);
-const pageOgImage = computed(() => pageData.value?.og_image || `${config.public.siteUrl}/images/redesign/logo.webp`);
+const canonicalUrl = computed(() =>
+  (pageData.value?.canonicalUrl || `${siteUrl}/${slug.value}`).replace("://www.", "://")
+);
+const pageOgImage = computed(() => pageData.value?.og_image || `${siteUrl}/images/redesign/logo.webp`);
+
+const extractedFaqs = computed(() => extractFaqsFromHtml(pageData.value?.content));
+
+const fallbackLandingFaqs = computed(() => {
+  const area = pageData.value?.breadcrumb || pageData.value?.category || "Jakarta & Tangerang";
+  return [
+    {
+      question: `Apa saja layanan utama AP Consulting untuk klien di ${area}?`,
+      answer: `AP Consulting melayani kepatuhan pajak bulanan & tahunan (Tax Compliance SPT Masa dan SPT Tahunan), Tax Review, pendampingan pemeriksaan pajak & SP2DK, serta jasa pembukuan akuntansi dan payroll outsourcing.`,
+    },
+    {
+      question: `Apakah AP Consulting memiliki izin resmi sebagai konsultan pajak?`,
+      answer: `Ya. AP Consulting dipimpin oleh Andry Phangkawira, S.E., Ak., BKP. yang memiliki Izin Praktik Konsultan Pajak resmi dari Kementerian Keuangan RI (KP.C/2026/13625) dan merupakan anggota Ikatan Konsultan Pajak Indonesia (IKPI).`,
+    },
+    {
+      question: `Bagaimana cara menjadwalkan konsultasi pajak dengan tim AP Consulting?`,
+      answer: `Anda dapat menghubungi kami langsung melalui WhatsApp (+62 857-5417-2217), email ke contact@apconsulting.id, atau mengunjungi kantor kami di Jakarta Barat (SUN Plaza Meruya) maupun Gading Serpong, Tangerang.`,
+    },
+  ];
+});
+
+const activeFaqs = computed(() => {
+  if (extractedFaqs.value.length > 0) return extractedFaqs.value;
+  if (!pageData.value?.isArticle) return fallbackLandingFaqs.value;
+  return [];
+});
 
 useSeoMeta({
   title: () => pageData.value?.meta_title || pageData.value?.title || "AP Consulting",
@@ -523,7 +600,7 @@ useSeoMeta({
   twitterTitle: () => pageData.value?.meta_title || pageData.value?.title || "AP Consulting",
   twitterDescription: () => pageData.value?.meta_description || (pageData.value?.excerpt ? toPlainText(pageData.value.excerpt, 160) : ""),
   twitterImage: pageOgImage,
-  robots: () => pageData.value?.robots || "index, follow",
+  robots: () => (currentLocale.value === "en" ? "noindex, nofollow" : pageData.value?.robots || "index, follow"),
 });
 
 useHead(() => ({
@@ -544,28 +621,95 @@ useHead(() => ({
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${config.public.siteUrl}/` },
-              { "@type": "ListItem", position: 2, name: "Layanan", item: `${config.public.siteUrl}/services` },
+              { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: pageData.value?.isArticle ? "Insight Pajak" : "Layanan",
+                item: pageData.value?.isArticle ? `${siteUrl}/insight` : `${siteUrl}/services`,
+              },
               { "@type": "ListItem", position: 3, name: pageData.value?.breadcrumb || slug.value, item: canonicalUrl.value },
             ],
           },
           {
-            "@type": "AccountingService",
-            name: `AP Consulting — ${pageData.value?.h1 || slug.value}`,
+            "@type": ["Organization", "LocalBusiness", "AccountingService"],
+            "@id": `${siteUrl}/#organization`,
+            // Same @id as the global node in app.vue → keep name/url identical to avoid conflicting entities
+            name: "AP Consulting",
             description: pageData.value?.excerpt,
-            url: canonicalUrl.value,
+            url: siteUrl,
+            logo: `${siteUrl}/images/redesign/logo.webp`,
+            image: pageOgImage.value,
             telephone: "+6285754172217",
             email: "contact@apconsulting.id",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "SUN Plaza, Jl. Meruya Ilir Raya No. 20, RT.1/RW.5, Meruya Utara, Kec. Kembangan",
-              addressLocality: "Jakarta Barat",
-              addressRegion: "DKI Jakarta",
-              postalCode: "11620",
-              addressCountry: "ID",
+            founder: {
+              "@type": "Person",
+              name: "Andry Phangkawira, S.E., Ak., BKP.",
+              identifier: "KP.C/2026/13625",
             },
+            address: [
+              {
+                "@type": "PostalAddress",
+                name: "Head Office",
+                streetAddress: "SUN Plaza, Jl. Meruya Ilir Raya No. 20, RT.1/RW.5, Meruya Utara, Kec. Kembangan",
+                addressLocality: "Jakarta Barat",
+                addressRegion: "DKI Jakarta",
+                postalCode: "11620",
+                addressCountry: "ID",
+              },
+              {
+                "@type": "PostalAddress",
+                name: "Branch Office",
+                streetAddress: "Ruko Alexandrite 3 No. 23, Jl. Boulevard Gading Serpong, Pakulonan Barat, Kec. Kelapa Dua",
+                addressLocality: "Tangerang",
+                addressRegion: "Banten",
+                postalCode: "15810",
+                addressCountry: "ID",
+              },
+            ],
             priceRange: "$$",
           },
+          ...(pageData.value?.isArticle
+            ? [
+                {
+                  "@type": ["Article", "BlogPosting"],
+                  headline: pageData.value.h1,
+                  description: pageData.value.excerpt,
+                  image: [pageOgImage.value],
+                  datePublished: pageData.value.published_at,
+                  dateModified: pageData.value.updated_at || pageData.value.published_at,
+                  inLanguage: "id-ID",
+                  author: {
+                    "@type": "Person",
+                    name: pageData.value.author_name || "Andry Phangkawira, S.E., Ak., BKP.",
+                  },
+                  publisher: {
+                    "@type": "Organization",
+                    "@id": `${siteUrl}/#organization`,
+                    name: "AP Consulting",
+                  },
+                  mainEntityOfPage: {
+                    "@type": "WebPage",
+                    "@id": canonicalUrl.value,
+                  },
+                },
+              ]
+            : []),
+          ...(activeFaqs.value.length > 0
+            ? [
+                {
+                  "@type": "FAQPage",
+                  mainEntity: activeFaqs.value.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: faq.answer,
+                    },
+                  })),
+                },
+              ]
+            : []),
         ],
       }),
     },

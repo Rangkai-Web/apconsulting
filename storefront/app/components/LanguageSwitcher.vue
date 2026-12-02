@@ -5,10 +5,10 @@
       type="button"
       data-testid="language-switcher-button"
       :class="[
-        'flex items-center gap-2 rounded-[2px] px-3 py-1.5 text-xs font-semibold focus:outline-none transition-all cursor-pointer',
+        'flex items-center gap-2 rounded-[2px] px-3 py-2 text-xs font-semibold focus:outline-none transition-all cursor-pointer',
         variant === 'dark'
           ? 'bg-white/10 text-white border border-white/15 hover:bg-white/15'
-          : 'bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-50',
+          : 'bg-white text-[#092F50] border border-[#DCE8F5] hover:border-[#0869B2] hover:bg-[#F4F9FE]',
       ]"
       :aria-expanded="isOpen"
       aria-haspopup="true"
@@ -48,7 +48,7 @@
         v-if="isOpen"
         data-testid="language-dropdown"
         :class="[
-          'absolute left-0 sm:left-auto sm:right-0 w-44 rounded-[2px] border border-neutral-200 bg-white shadow-lg z-50 py-1',
+          'absolute right-0 w-44 rounded-[2px] border border-[#DCE8F5] bg-white shadow-lg z-50 py-1',
           direction === 'up' ? 'bottom-full mb-1.5' : 'mt-1.5',
         ]"
       >

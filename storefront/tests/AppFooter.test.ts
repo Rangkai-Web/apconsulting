@@ -9,7 +9,6 @@ describe('AppFooter', () => {
         stubs: {
           NuxtLink: { template: '<a><slot /></a>' },
           UIcon: true,
-          LanguageSwitcher: true,
         },
       },
     })
@@ -26,7 +25,6 @@ describe('AppFooter', () => {
         stubs: {
           NuxtLink: { template: '<a><slot /></a>' },
           UIcon: true,
-          LanguageSwitcher: true,
         },
       },
     })

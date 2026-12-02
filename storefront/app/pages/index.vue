@@ -56,7 +56,6 @@ useHead(() => ({
   link: [
     { rel: "canonical", href: canonicalUrl.value },
     { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/` },
-    { rel: "alternate", hreflang: "en", href: `${config.public.siteUrl}/` },
     {
       rel: "alternate",
       hreflang: "x-default",
@@ -70,7 +69,7 @@ useHead(() => ({
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["AccountingService", "FinancialService"],
+            "@type": ["Organization", "LocalBusiness", "AccountingService", "FinancialService"],
             "@id": `${config.public.siteUrl}/#organization`,
             name: "AP Consulting",
             alternateName: [

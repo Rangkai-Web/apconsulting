@@ -13,6 +13,7 @@ describe('AppHeader', () => {
         stubs: {
           NuxtLink: { template: '<a><slot /></a>' },
           UIcon: true,
+          LanguageSwitcher: { template: '<div data-testid="language-switcher-stub" />' },
         },
       },
     })
@@ -23,6 +24,7 @@ describe('AppHeader', () => {
     expect(text).toContain('About')
     expect(text).toContain('Contact')
     expect(text).toContain('Consultation')
+    expect(wrapper.find('[data-testid="language-switcher-stub"]').exists()).toBe(true)
   })
 
   it('toggles the mobile menu open state when the hamburger is clicked', async () => {
@@ -31,6 +33,7 @@ describe('AppHeader', () => {
         stubs: {
           NuxtLink: { template: '<a><slot /></a>' },
           UIcon: true,
+          LanguageSwitcher: true,
         },
       },
     })

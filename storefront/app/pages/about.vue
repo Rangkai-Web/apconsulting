@@ -19,7 +19,7 @@ const config = useRuntimeConfig();
 const { toSafeJsonLd } = useSeoText();
 const { email, phone } = useCompanySettings();
 const canonicalUrl = `${config.public.siteUrl}/about`;
-const title = "About Us — AP Consulting";
+const title = "About Us";
 const description =
   "AP Consulting merupakan kantor konsultan pajak berbasis hukum yang berpengalaman, profesional dan berintegritas dalam membantu klien (badan usaha ataupun perorangan) dalam memenuhi kewajiban perpajakannya secara efektif.";
 
@@ -42,11 +42,6 @@ useHead(() => ({
     {
       rel: "alternate",
       hreflang: "id",
-      href: `${config.public.siteUrl}/about`,
-    },
-    {
-      rel: "alternate",
-      hreflang: "en",
       href: `${config.public.siteUrl}/about`,
     },
     {

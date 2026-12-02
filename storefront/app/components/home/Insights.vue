@@ -2,6 +2,7 @@
 import { computed } from "vue"
 import { useLanguage } from "~/composables/useLanguage"
 import { getApiBaseUrl, resolveImageUrl, safeUseFetch } from "~/utils/api"
+import { filterPublicArticles } from "~/utils/articles"
 
 interface ArticleItem {
   id: string | number
@@ -18,7 +19,7 @@ const { t, currentLocale } = useLanguage()
 const apiBase = getApiBaseUrl()
 
 const { data: apiResponse, pending } = safeUseFetch<{ data: ArticleItem[] }>(
-  () => `${apiBase}/articles?lang=${currentLocale.value}&per_page=3`,
+  () => `${apiBase}/articles?lang=${currentLocale.value}&per_page=6`,
   {
     key: "home-insights-articles",
     watch: [currentLocale],
@@ -26,8 +27,8 @@ const { data: apiResponse, pending } = safeUseFetch<{ data: ArticleItem[] }>(
 )
 
 const insightsList = computed(() => {
-  const items = apiResponse.value?.data
-  if (items && items.length > 0) {
+  const items = filterPublicArticles(apiResponse.value?.data || [])
+  if (items.length > 0) {
     const localeStr = currentLocale.value === "id" ? "id-ID" : "en-GB"
     return items.slice(0, 3).map((item) => ({
       id: item.id,

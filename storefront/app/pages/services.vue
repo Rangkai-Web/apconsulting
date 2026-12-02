@@ -44,7 +44,6 @@ useHead({
   link: [
     { rel: "canonical", href: canonicalUrl },
     { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/services` },
-    { rel: "alternate", hreflang: "en", href: `${config.public.siteUrl}/services` },
     { rel: "alternate", hreflang: "x-default", href: `${config.public.siteUrl}/services` },
   ],
   script: [

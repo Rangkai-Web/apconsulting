@@ -39,6 +39,10 @@
             <span class="font-bold text-[#092F50]">
               {{ article.author_name || t("insight.hero.author") }}
             </span>
+            <span v-if="article.reviewed_by" data-testid="article-reviewed-by">
+              {{ currentLocale === "en" ? "Reviewed by" : "Ditinjau oleh" }}
+              <span class="font-semibold text-[#092F50]">{{ article.reviewed_by }}</span>
+            </span>
             <span class="flex items-center gap-1.5">
               <UIcon name="i-heroicons-calendar" class="size-4 text-[#0869B2]" />
               {{ formatDate(article.published_at, currentLocale) }}
@@ -129,9 +133,25 @@
 
           <!-- Article Body Content -->
           <div
-            class="mt-8 article-content text-[#2E465C] text-[15.5px] sm:text-[17px] leading-[1.8] font-normal space-y-5 border-b border-[#DCE8F5] pb-12"
+            class="mt-8 article-content text-[#2E465C] text-[15.5px] sm:text-[17px] leading-[1.8] font-normal space-y-5"
             v-html="formattedContent"
           />
+
+          <!-- General Tax Information Disclaimer -->
+          <div
+            class="mt-8 pb-10 border-b border-[#DCE8F5]"
+            role="note"
+          >
+            <div
+              class="p-4 sm:p-5 bg-[#F4F9FE] border border-[#DCE8F5] rounded-[2px] flex items-start gap-3 text-xs sm:text-[13px] text-[#52687B] leading-relaxed"
+            >
+              <UIcon name="i-heroicons-information-circle" class="size-5 text-[#0869B2] shrink-0 mt-0.5" />
+              <p>
+                <strong class="font-semibold text-[#092F50]">Disclaimer:</strong>
+                Informasi ini bersifat umum dan bukan nasihat pajak untuk kasus tertentu.
+              </p>
+            </div>
+          </div>
 
           <!-- Bottom Navigation -->
           <div
@@ -168,6 +188,7 @@ import { useRoute } from "vue-router";
 import { useLanguage } from "~/composables/useLanguage";
 import { useSeoText } from "~/composables/useSeoText";
 import { getApiBaseUrl, resolveImageUrl, formatDate, safeUseFetch } from "~/utils/api";
+import { extractFaqsFromHtml } from "~/utils/articles";
 
 interface ArticleDetail {
   id: number;
@@ -183,8 +204,10 @@ interface ArticleDetail {
   meta_description?: string;
   canonical_url?: string;
   author_name?: string;
+  reviewed_by?: string | null;
   read_time?: number;
   published_at?: string;
+  updated_at?: string;
 }
 
 definePageMeta({
@@ -196,18 +219,39 @@ const { toSafeJsonLd, toPlainText } = useSeoText();
 const route = useRoute();
 const config = useRuntimeConfig();
 const apiBase = getApiBaseUrl();
+const siteUrl = (config.public.siteUrl || "https://apconsulting.id")
+  .replace(/\/+$/, "")
+  .replace("://www.", "://");
 
 const articleId = computed(() => {
   return Array.isArray(route.params.id) ? route.params.id[0] : route.params.id;
 });
 
-const { data: apiResponse, pending } = safeUseFetch<{ data: ArticleDetail | ArticleDetail[] }>(
+const { data: apiResponse, pending, error } = await safeUseFetch<{ data: ArticleDetail | ArticleDetail[] }>(
   () => `${apiBase}/articles/${articleId.value}?lang=${currentLocale.value}`,
   {
     key: `article-detail-${articleId.value}`,
     watch: [articleId, currentLocale],
   }
 );
+
+// Unknown article slug → real HTTP 404 instead of a soft-404 empty state
+if (error.value?.statusCode === 404) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: "Artikel Tidak Ditemukan",
+    fatal: true,
+  });
+}
+
+// API down / rate-limited during SSR → 503 so crawlers retry instead of indexing an empty page
+if (import.meta.server && error.value) {
+  throw createError({
+    statusCode: 503,
+    statusMessage: "Layanan Sementara Tidak Tersedia",
+    fatal: true,
+  });
+}
 
 const article = computed<ArticleDetail | null>(() => {
   const data = apiResponse.value?.data;
@@ -230,13 +274,10 @@ const formattedContent = computed(() => {
   );
 });
 
-const pageTitle = computed(() => {
-  if (article.value?.meta_title) {
-    return article.value.meta_title.includes("AP Consulting")
-      ? article.value.meta_title
-      : `${article.value.meta_title} | AP Consulting`;
-  }
-  return article.value?.title ? `${article.value.title} | AP Consulting` : "Insight Detail | AP Consulting";
+const rawPageTitle = computed(() => {
+  const base = article.value?.meta_title || article.value?.title || "Insight Detail";
+  const cleaned = base.replace(/(\s*\|\s*AP Consulting)+$/i, "").trim();
+  return `${cleaned} | AP Consulting`;
 });
 
 const pageDescription = computed(() => {
@@ -249,36 +290,41 @@ const pageDescription = computed(() => {
 const pageImage = computed(() =>
   article.value?.cover_image
     ? resolveImageUrl(article.value.cover_image)
-    : `${config.public.siteUrl}/images/redesign/logo.webp`
+    : `${siteUrl}/images/redesign/logo.webp`
 );
 
 const canonicalUrl = computed(() => {
   if (article.value?.canonical_url) {
-    return article.value.canonical_url;
+    return article.value.canonical_url.replace("://www.", "://");
   }
-  if (typeof window !== "undefined" && window.location?.origin) {
-    return `${window.location.origin}/insight/${articleId.value}`;
-  }
-  return `${config.public.siteUrl}/insight/${articleId.value}`;
+  const slug = article.value?.slug || articleId.value;
+  return `${siteUrl}/insight/${slug}`;
 });
 
+const articleFaqs = computed(() => extractFaqsFromHtml(article.value?.content));
+
 useSeoMeta({
-  title: pageTitle,
-  ogTitle: pageTitle,
+  title: rawPageTitle,
+  ogTitle: rawPageTitle,
   description: pageDescription,
   ogDescription: pageDescription,
   ogImage: pageImage,
-  ogImageAlt: () => article.value?.cover_image_alt || pageTitle.value,
+  ogImageAlt: () => article.value?.cover_image_alt || rawPageTitle.value,
   ogUrl: canonicalUrl,
   ogType: "article",
   twitterCard: "summary_large_image",
-  twitterTitle: pageTitle,
+  twitterTitle: rawPageTitle,
   twitterDescription: pageDescription,
   twitterImage: pageImage,
+  robots: () => (currentLocale.value === "en" ? "noindex, nofollow" : "index, follow"),
 });
 
 useHead(() => ({
-  link: [{ rel: "canonical", href: canonicalUrl.value }],
+  link: [
+    { rel: "canonical", href: canonicalUrl.value },
+    { rel: "alternate", hreflang: "id", href: canonicalUrl.value },
+    { rel: "alternate", hreflang: "x-default", href: canonicalUrl.value },
+  ],
   script: article.value
     ? [
         {
@@ -293,13 +339,13 @@ useHead(() => ({
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: `${config.public.siteUrl}/`,
+                    item: `${siteUrl}/`,
                   },
                   {
                     "@type": "ListItem",
                     position: 2,
-                    name: "Insights",
-                    item: `${config.public.siteUrl}/insight`,
+                    name: "Insight Pajak",
+                    item: `${siteUrl}/insight`,
                   },
                   {
                     "@type": "ListItem",
@@ -310,21 +356,42 @@ useHead(() => ({
                 ],
               },
               {
-                "@type": "BlogPosting",
+                "@type": ["Organization", "LocalBusiness", "AccountingService"],
+                "@id": `${siteUrl}/#organization`,
+                name: "AP Consulting",
+                url: siteUrl,
+                logo: `${siteUrl}/images/redesign/logo.webp`,
+                telephone: "+6285754172217",
+                email: "contact@apconsulting.id",
+                priceRange: "$$",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "SUN Plaza, Jl. Meruya Ilir Raya No. 20, Kec. Kembangan",
+                  addressLocality: "Jakarta Barat",
+                  addressRegion: "DKI Jakarta",
+                  postalCode: "11620",
+                  addressCountry: "ID",
+                },
+              },
+              {
+                "@type": ["Article", "BlogPosting"],
                 headline: article.value.title,
                 description: pageDescription.value,
                 image: [pageImage.value],
                 datePublished: article.value.published_at,
+                dateModified: article.value.updated_at || article.value.published_at,
+                inLanguage: "id-ID",
                 author: {
                   "@type": "Person",
-                  name: article.value.author_name || "AP Consulting Team",
+                  name: article.value.author_name || "Andry Phangkawira, S.E., Ak., BKP.",
                 },
                 publisher: {
                   "@type": "Organization",
+                  "@id": `${siteUrl}/#organization`,
                   name: "AP Consulting",
                   logo: {
                     "@type": "ImageObject",
-                    url: `${config.public.siteUrl}/images/redesign/logo.webp`,
+                    url: `${siteUrl}/images/redesign/logo.webp`,
                   },
                 },
                 mainEntityOfPage: {
@@ -332,6 +399,21 @@ useHead(() => ({
                   "@id": canonicalUrl.value,
                 },
               },
+              ...(articleFaqs.value.length > 0
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      mainEntity: articleFaqs.value.map((faq) => ({
+                        "@type": "Question",
+                        name: faq.question,
+                        acceptedAnswer: {
+                          "@type": "Answer",
+                          text: faq.answer,
+                        },
+                      })),
+                    },
+                  ]
+                : []),
             ],
           }),
         },

@@ -8,37 +8,40 @@
 
 <script setup lang="ts">
 import { useSeoText } from "~/composables/useSeoText";
+import { useLanguage } from "~/composables/useLanguage";
 
 definePageMeta({
   alias: ["/insigth", "/insights"],
 });
 
+const { currentLocale } = useLanguage();
 const { toSafeJsonLd } = useSeoText();
 const config = useRuntimeConfig();
-const canonicalUrl = `${config.public.siteUrl}/insight`;
-const title = "Insights & Articles — AP Consulting";
+const siteUrl = (config.public.siteUrl || "https://apconsulting.id").replace(/\/+$/, "").replace("://www.", "://");
+const canonicalUrl = `${siteUrl}/insight`;
+const title = "Insight Pajak & Artikel Perpajakan";
 const description =
-  "Stay informed with AP Consulting's latest tax regulations, accounting best practices, and strategic financial insights.";
+  "Insight Pajak dari AP Consulting: pembaruan regulasi perpajakan, panduan kepatuhan SPT, praktik akuntansi, dan strategi keuangan bisnis di Indonesia.";
 
 useSeoMeta({
   title,
-  ogTitle: title,
+  ogTitle: `${title} | AP Consulting`,
   description,
   ogDescription: description,
-  ogImage: `${config.public.siteUrl}/images/redesign/logo.webp`,
+  ogImage: `${siteUrl}/images/redesign/logo.webp`,
   ogUrl: canonicalUrl,
   twitterCard: "summary_large_image",
-  twitterTitle: title,
+  twitterTitle: `${title} | AP Consulting`,
   twitterDescription: description,
-  twitterImage: `${config.public.siteUrl}/images/redesign/logo.webp`,
+  twitterImage: `${siteUrl}/images/redesign/logo.webp`,
+  robots: () => (currentLocale.value === "en" ? "noindex, nofollow" : "index, follow"),
 });
 
 useHead({
   link: [
     { rel: "canonical", href: canonicalUrl },
-    { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/insight` },
-    { rel: "alternate", hreflang: "en", href: `${config.public.siteUrl}/insight` },
-    { rel: "alternate", hreflang: "x-default", href: `${config.public.siteUrl}/insight` },
+    { rel: "alternate", hreflang: "id", href: canonicalUrl },
+    { rel: "alternate", hreflang: "x-default", href: canonicalUrl },
   ],
   script: [
     {
@@ -53,12 +56,12 @@ useHead({
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: `${config.public.siteUrl}/`,
+                item: `${siteUrl}/`,
               },
               {
                 "@type": "ListItem",
                 position: 2,
-                name: "Insights",
+                name: "Insight Pajak",
                 item: canonicalUrl,
               },
             ],
@@ -68,10 +71,12 @@ useHead({
             name: title,
             description,
             url: canonicalUrl,
+            inLanguage: "id-ID",
             publisher: {
               "@type": "Organization",
+              "@id": `${siteUrl}/#organization`,
               name: "AP Consulting",
-              logo: `${config.public.siteUrl}/images/redesign/logo.webp`,
+              logo: `${siteUrl}/images/redesign/logo.webp`,
             },
           },
         ],

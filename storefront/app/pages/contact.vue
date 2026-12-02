@@ -43,7 +43,6 @@ useHead(() => ({
   link: [
     { rel: "canonical", href: currentUrl },
     { rel: "alternate", hreflang: "id", href: `${siteUrl}/contact` },
-    { rel: "alternate", hreflang: "en", href: `${siteUrl}/contact` },
     { rel: "alternate", hreflang: "x-default", href: `${siteUrl}/contact` },
   ],
   script: [

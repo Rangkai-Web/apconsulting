@@ -25,6 +25,8 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
+    // Server-only: sent as X-Storefront-Key so SSR requests bypass the API rate limit
+    storefrontSsrKey: process.env.NUXT_STOREFRONT_SSR_KEY || "",
     public: {
       apiBase:
         process.env.NUXT_PUBLIC_API_BASE ||
@@ -58,7 +60,6 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: "id" },
       title: "AP Consulting — Kantor Konsultan Pajak Berbasis Hukum",
-      titleTemplate: "%s | AP Consulting",
       link: [
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
         { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon/favicon-32x32.png" },

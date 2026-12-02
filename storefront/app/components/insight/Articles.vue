@@ -284,6 +284,7 @@ import {
   resolveImageUrl,
   safeUseFetch,
 } from "~/utils/api";
+import { filterPublicArticles } from "~/utils/articles";
 
 interface ArticleItem {
   id: number | string;
@@ -395,6 +396,8 @@ watch(debouncedSearch, (newSearch) => {
   }
 });
 
+const PER_PAGE = 6;
+
 const { data: apiResponse, pending } = safeUseFetch<{
   data: ArticleItem[];
   meta: ArticleMeta;
@@ -406,12 +409,12 @@ const { data: apiResponse, pending } = safeUseFetch<{
     const searchParam = debouncedSearch.value
       ? `&search=${encodeURIComponent(debouncedSearch.value)}`
       : "";
-    return `${apiBase}/articles?lang=${currentLocale.value}&page=${currentPage.value}&per_page=6${categoryParam}${searchParam}`;
+    return `${apiBase}/articles?lang=${currentLocale.value}&page=1&per_page=100${categoryParam}${searchParam}`;
   },
   {
     key: "articles-list",
     getCachedData: () => undefined,
-    watch: [currentLocale, currentPage, selectedCategoryKey, debouncedSearch],
+    watch: [currentLocale, selectedCategoryKey, debouncedSearch],
   }
 );
 
@@ -430,8 +433,19 @@ function formatBadgeDate(dateStr?: string) {
   };
 }
 
+const filteredArticles = computed(() => {
+  return filterPublicArticles(apiResponse.value?.data || []);
+});
+
+const totalArticles = computed(() => filteredArticles.value.length);
+const lastPage = computed(() =>
+  Math.max(1, Math.ceil(filteredArticles.value.length / PER_PAGE))
+);
+
 const rawArticles = computed(() => {
-  return apiResponse.value?.data || [];
+  const safePage = Math.min(currentPage.value, lastPage.value);
+  const start = (safePage - 1) * PER_PAGE;
+  return filteredArticles.value.slice(start, start + PER_PAGE);
 });
 
 const displayedArticles = computed(() =>
@@ -455,10 +469,5 @@ const displayedArticles = computed(() =>
         t("home.v3.insights.defaultCat"),
     };
   })
-);
-
-const lastPage = computed(() => apiResponse.value?.meta?.last_page || 1);
-const totalArticles = computed(
-  () => apiResponse.value?.meta?.total || displayedArticles.value.length
 );
 </script>

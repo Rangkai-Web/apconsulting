@@ -268,7 +268,7 @@
       </a>
     </div>
 
-    <!-- Bottom Copyright & Language Switcher Bar -->
+    <!-- Bottom Copyright Bar -->
     <div
       class="relative z-20 mx-auto flex max-w-[1240px] flex-col gap-4 border-t border-white/15 pt-6 text-xs text-[#8FB2D1] font-normal sm:flex-row sm:items-center sm:justify-between"
     >
@@ -276,11 +276,6 @@
         Copyright © {{ new Date().getFullYear() }} AP Consulting.
         {{ t("footer.rights") }}
       </p>
-
-      <div class="flex items-center gap-3">
-        <span class="text-xs text-[#8FB2D1]">{{ t("footer.language") }}</span>
-        <LanguageSwitcher direction="up" variant="dark" />
-      </div>
     </div>
   </footer>
 </template>

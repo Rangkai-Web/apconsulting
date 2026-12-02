@@ -39,9 +39,14 @@ export function getApiBaseUrl(): string {
 export function safeUseFetch<T>(url: string | (() => string), opts?: any) {
   try {
     if (typeof useFetch === "function") {
+      const ssrKey = import.meta.server ? (useRuntimeConfig().storefrontSsrKey as string) : "";
       return useFetch<T>(url, {
         dedupe: "defer",
         ...opts,
+        headers: {
+          ...(opts?.headers || {}),
+          ...(ssrKey ? { "X-Storefront-Key": ssrKey } : {}),
+        },
       });
     }
   } catch {
