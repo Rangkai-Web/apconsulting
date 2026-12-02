@@ -114,9 +114,10 @@ describe("Legacy 301 Redirects Middleware", () => {
       options: { redirectCode: 301, external: false },
     });
 
+    // Unknown legacy slugs map to /insight/<slug>; the article page then returns a real 404
     const resArticle = middleware({ path: "/Article/Detail/UNKNOWN-SLUG-123/" } as any, {} as any);
     expect(resArticle).toEqual({
-      destination: "/insight",
+      destination: "/insight/unknown-slug-123",
       options: { redirectCode: 301, external: false },
     });
   });
@@ -127,5 +128,32 @@ describe("Legacy 301 Redirects Middleware", () => {
     expect(middleware({ path: "/services" } as any, {} as any)).toBeUndefined();
     expect(middleware({ path: "/contact" } as any, {} as any)).toBeUndefined();
     expect(middleware({ path: "/insight" } as any, {} as any)).toBeUndefined();
+  });
+
+  it("redirects duplicate insight article slugs to canonical /insight URLs with 301", () => {
+    expect(
+      middleware({ path: "/insight/padankan-nik-npwp" } as any, {} as any)
+    ).toEqual({
+      destination: "/insight/padankan-nik-dan-npwp-sebelum-akhir-tahun-2023",
+      options: { redirectCode: 301, external: false },
+    });
+
+    expect(
+      middleware({ path: "/insight/konsultan-pajak-spt-tahunan" } as any, {} as any)
+    ).toEqual({
+      destination:
+        "/insight/konsultan-pajak-spt-tahunan-tangerang-jadi-solusi-pintar-untuk-pajak-anda",
+      options: { redirectCode: 301, external: false },
+    });
+
+    expect(
+      middleware(
+        { path: "/insight/new-business-do-you-need-to-pay-tax-right-away" } as any,
+        {} as any
+      )
+    ).toEqual({
+      destination: "/insight/usaha-baru-buka-harus-langsung-bayar-pajak",
+      options: { redirectCode: 301, external: false },
+    });
   });
 });
