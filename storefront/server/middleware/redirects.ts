@@ -15,7 +15,9 @@ export default defineEventHandler((event) => {
 
   if (!isWww && !legacyTarget && !hasTrailingSlash) return;
 
-  const path = legacyTarget ?? (hasTrailingSlash ? url.pathname.replace(/\/+$/, "") : url.pathname);
+  const rawTarget = legacyTarget ?? (hasTrailingSlash ? url.pathname.replace(/\/+$/, "") : url.pathname);
+  // Collapse leading slashes/backslashes: "//evil.com" would otherwise be a protocol-relative open redirect
+  const path = "/" + rawTarget.replace(/^[/\\]+/, "");
   const location = `${isWww ? "https://apconsulting.id" : ""}${path}${url.search}`;
 
   return sendRedirect(event, location, 301);

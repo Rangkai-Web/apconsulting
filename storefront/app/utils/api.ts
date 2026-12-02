@@ -39,7 +39,12 @@ export function getApiBaseUrl(): string {
 export function safeUseFetch<T>(url: string | (() => string), opts?: any) {
   try {
     if (typeof useFetch === "function") {
-      const ssrKey = import.meta.server ? (useRuntimeConfig().storefrontSsrKey as string) : "";
+      // Only ever send the SSR key to our own API, never to another host
+      const resolvedUrl = typeof url === "function" ? url() : url;
+      const ssrKey =
+        import.meta.server && resolvedUrl.startsWith(`${getApiBaseUrl().replace(/\/+$/, "")}/`)
+          ? (useRuntimeConfig().storefrontSsrKey as string)
+          : "";
       return useFetch<T>(url, {
         dedupe: "defer",
         ...opts,

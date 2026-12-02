@@ -228,7 +228,7 @@ const articleId = computed(() => {
 });
 
 const { data: apiResponse, pending, error } = await safeUseFetch<{ data: ArticleDetail | ArticleDetail[] }>(
-  () => `${apiBase}/articles/${articleId.value}?lang=${currentLocale.value}`,
+  () => `${apiBase}/articles/${encodeURIComponent(articleId.value || "")}?lang=${currentLocale.value}`,
   {
     key: `article-detail-${articleId.value}`,
     watch: [articleId, currentLocale],

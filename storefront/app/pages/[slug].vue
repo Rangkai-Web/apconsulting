@@ -285,7 +285,7 @@ const apiBase = getApiBaseUrl();
 
 // 1. Fetch Landing Page from Database API
 const { data: landingApiResponse } = await safeUseFetch<{ data: any }>(
-  () => `${apiBase}/landing-pages/${slug.value}`,
+  () => `${apiBase}/landing-pages/${encodeURIComponent(slug.value || "")}`,
   {
     key: `landing-page-${slug.value}`,
   }
@@ -293,7 +293,7 @@ const { data: landingApiResponse } = await safeUseFetch<{ data: any }>(
 
 // 2. Fetch Article fallback if not a landing page
 const { data: articleApiResponse } = await safeUseFetch<{ data: any }>(
-  () => `${apiBase}/articles/${slug.value}?lang=${currentLocale.value}`,
+  () => `${apiBase}/articles/${encodeURIComponent(slug.value || "")}?lang=${currentLocale.value}`,
   {
     key: `root-slug-article-${slug.value}`,
   }
