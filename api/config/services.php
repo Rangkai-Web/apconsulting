@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'storefront' => [
+        'ssr_key' => env('STOREFRONT_SSR_KEY'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
