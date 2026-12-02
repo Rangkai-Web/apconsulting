@@ -11,6 +11,8 @@ export const DUPLICATE_ARTICLE_REDIRECTS: Record<string, string> = {
     "konsultan-pajak-pribadi-perlukah-apa-manfaatnya-untuk-anda",
   "investasi--trading-saham--yuk-pahami-dulu-perpajakkannya-juga":
     "investasi-trading-saham-yuk-pahami-dulu-perpajakkannya-juga",
+  "kelebihan-akan-kelebihan-akan-konsultan-pajak-terdaftar-yang-anda-pilihkonsultan-pajak-terdaftar-yang-anda-pilih":
+    "kelebihan-akan-konsultan-pajak-terdaftar-yang-anda-pilih",
 };
 
 export const EXCLUDED_ARTICLE_SLUGS = new Set(
