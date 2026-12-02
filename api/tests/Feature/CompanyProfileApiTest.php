@@ -51,7 +51,8 @@ class CompanyProfileApiTest extends TestCase
 
         $responseId = $this->getJson('/api/articles?lang=id');
         $responseId->assertStatus(200)
-            ->assertJsonPath('data.0.title', 'Artikel Uji Coba');
+            ->assertJsonPath('data.0.title', 'Artikel Uji Coba')
+            ->assertJsonMissingPath('data.0.content');
 
         $responseEn = $this->getJson('/api/articles?lang=en');
         $responseEn->assertStatus(200)

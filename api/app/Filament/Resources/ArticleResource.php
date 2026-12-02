@@ -279,6 +279,12 @@ class ArticleResource extends Resource
                                     ->default('AP Consulting Team')
                                     ->maxLength(100),
 
+                                TextInput::make('reviewed_by')
+                                    ->label('Ditinjau oleh')
+                                    ->placeholder('Contoh: Andry Phangkawira, S.E., Ak., BKP.')
+                                    ->helperText('Opsional. Kosongkan bila artikel tidak perlu menampilkan baris "Ditinjau oleh".')
+                                    ->maxLength(150),
+
                                 Placeholder::make('views_count')
                                     ->label('Total Pembaca')
                                     ->content(fn (?Article $record): string => $record ? number_format($record->views_count) . ' kali dilihat' : '0 kali (Artikel Baru)')

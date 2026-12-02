@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -34,10 +35,11 @@ class ArticleController extends Controller
 
         $articles = $query->orderBy('published_at', 'desc')
             ->orderBy('id', 'desc')
-            ->paginate($request->get('per_page', 10));
+            ->paginate(min(max((int) $request->get('per_page', 10), 1), 100));
 
+        // List view never renders full HTML body; dropping it keeps the SSR payload small
         $items = collect($articles->items())
-            ->map(fn (Article $article) => $article->toLocalizedArray($locale));
+            ->map(fn (Article $article) => Arr::except($article->toLocalizedArray($locale), ['content']));
 
         return response()->json([
             'status' => 'success',
