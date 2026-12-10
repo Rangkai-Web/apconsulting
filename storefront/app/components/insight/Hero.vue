@@ -5,11 +5,14 @@
   >
     <!-- Background Image & Crisp Blue-Navy Gradient Overlay -->
     <img
-      src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1600&q=80"
+      src="/images/redesign/hero-insight.webp"
+      srcset="/images/redesign/hero-insight-sm.webp 768w, /images/redesign/hero-insight.webp 1600w"
+      sizes="100vw"
       alt=""
       aria-hidden="true"
       class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       loading="eager"
+      fetchpriority="high"
     />
     <div
       class="absolute inset-0 bg-gradient-to-r from-[#06233D]/96 via-[#083A63]/92 to-[#0869B2]/80 pointer-events-none"

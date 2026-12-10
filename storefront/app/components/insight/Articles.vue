@@ -413,7 +413,9 @@ const { data: apiResponse, pending } = safeUseFetch<{
   },
   {
     key: "articles-list",
-    getCachedData: () => undefined,
+    // Reuse the SSR payload while hydrating (refetching here caused a hydration
+    // mismatch); still bypass cache on filter/search/locale changes.
+    getCachedData: (key, nuxtApp) => (nuxtApp.isHydrating ? nuxtApp.payload.data[key] : undefined),
     watch: [currentLocale, selectedCategoryKey, debouncedSearch],
   }
 );
