@@ -58,7 +58,7 @@
         </div>
 
         <!-- Help Notice -->
-        <p class="mt-8 pt-6 border-t border-[#F0F6FC] text-xs text-[#728FA9]">
+        <p class="mt-8 pt-6 border-t border-[#F0F6FC] text-xs text-[#56728C]">
           Membutuhkan konsultasi pajak atau akuntansi?
           <a
             href="/contact"
@@ -72,7 +72,7 @@
     </div>
 
     <!-- Minimal Footer -->
-    <footer class="w-full bg-white border-t border-[#DCE8F5] py-4 text-center text-xs text-[#728FA9]">
+    <footer class="w-full bg-white border-t border-[#DCE8F5] py-4 text-center text-xs text-[#56728C]">
       <p>&copy; {{ new Date().getFullYear() }} AP Consulting. Seluruh hak cipta dilindungi undang-undang.</p>
     </footer>
   </main>

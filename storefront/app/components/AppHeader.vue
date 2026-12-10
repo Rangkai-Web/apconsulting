@@ -6,11 +6,10 @@
       <NuxtLink
         to="/"
         class="group flex items-center gap-3 focus:outline-none"
-        aria-label="AP Consulting Homepage"
       >
         <img
           :src="logoUrl"
-          alt="AP Consulting Logo"
+          alt="AP Consulting"
           decoding="async"
           fetchpriority="high"
           class="h-9 sm:h-10 md:h-11 w-auto object-contain navbar-logo animate-logo-entrance"

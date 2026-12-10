@@ -265,7 +265,11 @@ const article = computed<ArticleDetail | null>(() => {
 const formattedContent = computed(() => {
   const rawContent = article.value?.content;
   if (!rawContent) return "";
-  return rawContent.replace(
+  // Legacy-imported body images often lack alt; fall back to the article title
+  const altText = (article.value?.title || "").replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+  return rawContent
+    .replace(/<img\b(?![^>]*\balt=)/gi, `<img alt="${altText}"`)
+    .replace(
     /(<div[^>]*class="[^"]*table-wrapper[^"]*"[^>]*>[\s\S]*?<\/div>)|(<table[\s\S]*?<\/table>)/gi,
     (match, alreadyWrapped, tableOnly) => {
       if (alreadyWrapped) return alreadyWrapped;

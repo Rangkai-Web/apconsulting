@@ -10,12 +10,11 @@
         <NuxtLink
           to="/"
           class="group inline-flex items-center gap-3.5 focus:outline-none"
-          aria-label="AP Consulting Homepage"
         >
           <div class="bg-white px-3 py-1.5 rounded-[2px] shadow-xs">
             <img
               :src="logoUrl"
-              alt="AP Consulting Logo"
+              alt="AP Consulting"
               loading="lazy"
               decoding="async"
               class="h-9 w-auto object-contain footer-logo"

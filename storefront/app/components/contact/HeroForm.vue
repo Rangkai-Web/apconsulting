@@ -183,7 +183,7 @@
                     required
                     :placeholder="t('contact.form.fullNamePlaceholder')"
                     :class="[
-                      'w-full rounded-[2px] border bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#8AA0B4] transition-colors focus:outline-none',
+                      'w-full rounded-[2px] border bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#56728C] transition-colors focus:outline-none',
                       errors.fullName
                         ? 'border-red-500 focus:border-red-500'
                         : 'border-[#DCE8F5] focus:border-[#0869B2]',
@@ -211,7 +211,7 @@
                     required
                     :placeholder="t('contact.form.emailPlaceholder')"
                     :class="[
-                      'w-full rounded-[2px] border bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#8AA0B4] transition-colors focus:outline-none',
+                      'w-full rounded-[2px] border bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#56728C] transition-colors focus:outline-none',
                       errors.email
                         ? 'border-red-500 focus:border-red-500'
                         : 'border-[#DCE8F5] focus:border-[#0869B2]',
@@ -239,7 +239,7 @@
                     v-model="form.phone"
                     type="tel"
                     placeholder="+62 8xx-xxxx-xxxx"
-                    class="w-full rounded-[2px] border border-[#DCE8F5] bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#8AA0B4] transition-colors focus:border-[#0869B2] focus:outline-none"
+                    class="w-full rounded-[2px] border border-[#DCE8F5] bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#56728C] transition-colors focus:border-[#0869B2] focus:outline-none"
                   />
                 </div>
 
@@ -256,7 +256,7 @@
                     v-model="form.company"
                     type="text"
                     :placeholder="t('contact.form.companyPlaceholder')"
-                    class="w-full rounded-[2px] border border-[#DCE8F5] bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#8AA0B4] transition-colors focus:border-[#0869B2] focus:outline-none"
+                    class="w-full rounded-[2px] border border-[#DCE8F5] bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#56728C] transition-colors focus:border-[#0869B2] focus:outline-none"
                   />
                 </div>
               </div>
@@ -275,7 +275,7 @@
                     v-model="form.service"
                     :class="[
                       'w-full appearance-none rounded-[2px] border border-[#DCE8F5] bg-white px-4 py-3 pr-10 text-[14px] transition-colors focus:border-[#0869B2] focus:outline-none',
-                      form.service ? 'text-[#092F50]' : 'text-[#8AA0B4]',
+                      form.service ? 'text-[#092F50]' : 'text-[#56728C]',
                     ]"
                   >
                     <option value="">{{ t("contact.form.selectOne") }}</option>
@@ -316,7 +316,7 @@
                   required
                   :placeholder="t('contact.form.messagePlaceholder')"
                   :class="[
-                    'w-full resize-none rounded-[2px] border bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#8AA0B4] transition-colors focus:outline-none',
+                    'w-full resize-none rounded-[2px] border bg-white px-4 py-3 text-[14px] text-[#092F50] placeholder-[#56728C] transition-colors focus:outline-none',
                     errors.message
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-[#DCE8F5] focus:border-[#0869B2]',

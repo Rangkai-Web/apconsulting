@@ -87,7 +87,7 @@ const faqs = computed<FaqItem[]>(() => {
               <span
                 :class="[
                   'w-6 h-6 shrink-0 flex items-center justify-center text-lg font-medium leading-none select-none transition-colors mt-0.5',
-                  openFaqIndex === index ? 'text-[#0869B2]' : 'text-[#728FA9] group-hover:text-[#0869B2]',
+                  openFaqIndex === index ? 'text-[#0869B2]' : 'text-[#56728C] group-hover:text-[#0869B2]',
                 ]"
               >
                 {{ openFaqIndex === index ? "−" : "+" }}

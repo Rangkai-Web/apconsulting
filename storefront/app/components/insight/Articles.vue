@@ -48,7 +48,7 @@
         <div class="relative w-full md:w-72 shrink-0">
           <UIcon
             name="i-heroicons-magnifying-glass"
-            class="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#728FA9] pointer-events-none"
+            class="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#56728C] pointer-events-none"
           />
           <input
             v-model="searchInput"
@@ -56,13 +56,13 @@
             :placeholder="
               currentLocale === 'en' ? 'Search articles...' : 'Cari artikel...'
             "
-            class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm bg-white text-[#092F50] placeholder-[#728FA9] border border-[#DCE8F5] rounded-[2px] focus:border-[#0869B2] focus:outline-none transition-colors"
+            class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm bg-white text-[#092F50] placeholder-[#56728C] border border-[#DCE8F5] rounded-[2px] focus:border-[#0869B2] focus:outline-none transition-colors"
           />
           <button
             v-if="searchInput"
             type="button"
             aria-label="Clear search"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#728FA9] hover:text-[#092F50]"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#56728C] hover:text-[#092F50]"
             @click="searchInput = ''"
           >
             <UIcon name="i-heroicons-x-mark" class="size-4" />
@@ -96,7 +96,7 @@
       >
         <UIcon
           name="i-heroicons-magnifying-glass"
-          class="size-11 text-[#728FA9] mx-auto"
+          class="size-11 text-[#56728C] mx-auto"
         />
         <h3 class="mt-3 text-lg font-bold text-[#092F50]">
           {{
@@ -186,7 +186,7 @@
           <div
             class="px-6 py-4 border-t border-[#F0F6FC] flex items-center justify-between text-xs"
           >
-            <span class="text-[#728FA9] flex items-center gap-1.5 font-medium">
+            <span class="text-[#56728C] flex items-center gap-1.5 font-medium">
               <UIcon name="i-heroicons-clock" class="size-3.5" />
               {{
                 article.read_time

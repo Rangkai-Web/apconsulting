@@ -151,7 +151,7 @@
       >
         <UIcon
           name="i-heroicons-briefcase"
-          class="size-11 text-[#728FA9] mx-auto"
+          class="size-11 text-[#56728C] mx-auto"
         />
         <h3 class="mt-3 text-lg font-bold text-[#092F50]">
           {{ currentLocale === "en" ? "No services available at this time." : "Belum ada layanan yang aktif saat ini." }}

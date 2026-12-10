@@ -120,7 +120,7 @@ const insightsList = computed(() => {
               <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.1em] uppercase mb-3">
                 <span class="text-[#0869B2] font-bold">{{ article.category }}</span>
                 <span class="text-[#DCE8F5]">/</span>
-                <span class="text-[#728FA9]">{{ article.date }}</span>
+                <span class="text-[#56728C]">{{ article.date }}</span>
               </div>
 
               <h3 class="text-[18px] font-bold leading-[1.35] tracking-[-0.01em] text-[#092F50] group-hover:text-[#0869B2] transition-colors mb-2.5 line-clamp-2">
