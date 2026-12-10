@@ -34,7 +34,7 @@
           >
             <span class="font-bold">{{ t("home.v3.hero.titleBold") }}</span
             ><br />
-            {{ t("home.v3.hero.titleMiddle") }}<br />
+            {{ t("home.v3.hero.titleMiddle") }} <br />
             <span class="font-bold italic text-[#B9E2FF]">{{
               t("home.v3.hero.titleItalic")
             }}</span>

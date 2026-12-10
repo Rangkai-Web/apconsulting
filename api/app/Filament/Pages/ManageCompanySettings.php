@@ -59,6 +59,7 @@ class ManageCompanySettings extends Page implements HasForms
             'homepage_keywords' => $settings['homepage_keywords'] ?? 'konsultan pajak, konsultan pajak jakarta, konsultan pajak tangerang, jasa spt tahunan, konsultan bisnis',
             'homepage_og_image' => $settings['homepage_og_image'] ?? null,
             'homepage_og_image_alt' => $settings['homepage_og_image_alt'] ?? 'AP Consulting — Tax & Business Advisory',
+            'license_number' => $settings['license_number'] ?? Setting::DEFAULT_LICENSE_NUMBER,
         ]);
     }
 
@@ -258,12 +259,15 @@ class ManageCompanySettings extends Page implements HasForms
                             ->description('Data resmi kantor konsultan')
                             ->icon('heroicon-o-shield-check')
                             ->schema([
+                                TextInput::make('license_number')
+                                    ->label('Nomor Izin Praktik Kemenkeu RI')
+                                    ->required()
+                                    ->maxLength(100)
+                                    ->helperText('Tampil di footer website, halaman Tentang Kami, dan data terstruktur Google.'),
                                 Placeholder::make('license_info')
                                     ->hiddenLabel()
                                     ->content(new HtmlString('
                                         <div style="font-size: 0.82rem; line-height: 1.6; color: #94a3b8;">
-                                            <strong>Izin Kemenkeu RI:</strong><br/>
-                                            <span style="color: #ffffff; font-weight: 600;">KP.C/2026/13625</span><br/><br/>
                                             <strong>Keanggotaan Asosiasi:</strong><br/>
                                             <span style="color: #ffffff; font-weight: 600;">IKPI (Ikatan Konsultan Pajak Indonesia)</span><br/><br/>
                                             <strong>Legalitas Terdaftar:</strong><br/>
@@ -299,6 +303,8 @@ class ManageCompanySettings extends Page implements HasForms
                 $group = 'company';
             } elseif (str_starts_with($key, 'homepage_') || str_starts_with($key, 'seo_')) {
                 $group = 'seo';
+            } elseif ($key === 'license_number') {
+                $group = 'legal';
             }
 
             Setting::updateOrCreate(

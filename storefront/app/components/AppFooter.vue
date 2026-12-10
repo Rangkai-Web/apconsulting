@@ -247,7 +247,7 @@
         <span aria-hidden="true" class="hidden sm:inline text-white/30">·</span>
         <span>
           {{ t("footer.practiceLicensePrefix") }}
-          <strong class="font-semibold text-white">KP.C/2026/13625</strong>
+          <strong class="font-semibold text-white">{{ licenseNumber }}</strong>
           (Andry Phangkawira)
         </span>
       </div>
@@ -256,7 +256,7 @@
         href="https://sikop.kemenkeu.go.id/front/carikonsultan"
         target="_blank"
         rel="noopener noreferrer"
-        title="Verify Andry Phangkawira (KP.C/2026/13625) on SIKOP Kemenkeu"
+        :title="`Verify Andry Phangkawira (${licenseNumber}) on SIKOP Kemenkeu`"
         class="inline-flex items-center gap-1.5 font-semibold text-[#8EC5F2] hover:text-white transition-colors"
         @click="copyConsultantName"
       >
@@ -296,6 +296,7 @@ const {
   branchOfficeAddress,
   socials,
   getWhatsappUrl,
+  licenseNumber,
 } = useCompanySettings();
 
 const copiedLicense = ref(false);

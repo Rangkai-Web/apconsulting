@@ -11,6 +11,8 @@ class Setting extends Model
 {
     use HasFactory;
 
+    public const DEFAULT_LICENSE_NUMBER = 'KP.C/2026/13625';
+
     /**
      * Get a setting value by key with optional fallback
      */

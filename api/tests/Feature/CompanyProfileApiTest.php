@@ -128,6 +128,17 @@ class CompanyProfileApiTest extends TestCase
             ]);
     }
 
+    public function test_settings_expose_editable_license_number(): void
+    {
+        $this->getJson('/api/settings')
+            ->assertJsonPath('data.legal.license_number', \App\Models\Setting::DEFAULT_LICENSE_NUMBER);
+
+        \App\Models\Setting::setKey('license_number', 'KP.C/2027/99999', 'legal');
+
+        $this->getJson('/api/settings')
+            ->assertJsonPath('data.legal.license_number', 'KP.C/2027/99999');
+    }
+
     public function test_can_fetch_landing_pages_and_detail_with_seo(): void
     {
         $response = $this->getJson('/api/landing-pages');

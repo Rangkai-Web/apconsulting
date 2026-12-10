@@ -3,6 +3,7 @@ import { getApiBaseUrl, resolveImageUrl, safeUseFetch } from "~/utils/api";
 
 export interface SettingsData {
   company?: { logo?: string };
+  legal?: { license_number?: string };
   contact?: {
     email?: string;
     phone?: string;
@@ -142,8 +143,13 @@ export function useCompanySettings() {
 
   const homepageSeo = computed(() => settings.value.seo || {});
 
+  const licenseNumber = computed(
+    () => settings.value.legal?.license_number?.trim() || "KP.C/2026/13625"
+  );
+
   return {
     settings,
+    licenseNumber,
     homepageSeo,
     logoUrl,
     email,

@@ -32,6 +32,9 @@ class SettingsController extends Controller
                     'homepage_og_image' => $ogImageUrl,
                     'homepage_og_image_alt' => $settings['homepage_og_image_alt'] ?? 'AP Consulting — Tax & Business Advisory',
                 ],
+                'legal' => [
+                    'license_number' => !empty($settings['license_number']) ? $settings['license_number'] : Setting::DEFAULT_LICENSE_NUMBER,
+                ],
                 'contact' => [
                     'email' => $settings['contact_email'] ?? 'contact@apconsulting.id',
                     'phone' => $settings['contact_phone'] ?? '+62 857 5417 2217',

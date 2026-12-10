@@ -13,7 +13,7 @@ import { useCompanySettings } from "~/composables/useCompanySettings";
 
 const { toSafeJsonLd } = useSeoText();
 const { currentLocale } = useLanguage();
-const { email, phone, headOfficeAddress, branchOfficeAddress } = useCompanySettings();
+const { email, phone, headOfficeAddress, branchOfficeAddress, licenseNumber } = useCompanySettings();
 const config = useRuntimeConfig();
 const siteUrl = (config.public.siteUrl || "https://apconsulting.id").replace(/\/+$/, "").replace("://www.", "://");
 
@@ -52,7 +52,7 @@ useHead(() => ({
           "@type": "Person",
           name: "Andry Phangkawira, S.E., Ak., BKP.",
           jobTitle: "Partner & Licensed Tax Consultant",
-          identifier: "KP.C/2026/13625",
+          identifier: licenseNumber.value,
         },
         areaServed: ["Jakarta", "Tangerang", "Tangerang Selatan", "Indonesia"],
         address: [

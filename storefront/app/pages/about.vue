@@ -17,11 +17,11 @@ import { useCompanySettings } from "~/composables/useCompanySettings";
 
 const config = useRuntimeConfig();
 const { toSafeJsonLd } = useSeoText();
-const { email, phone } = useCompanySettings();
+const { email, phone, licenseNumber } = useCompanySettings();
 const canonicalUrl = `${config.public.siteUrl}/about`;
-const title = "About Us";
+const title = "Tentang Kami, Konsultan Pajak Berizin Resmi";
 const description =
-  "AP Consulting merupakan kantor konsultan pajak berbasis hukum yang berpengalaman, profesional dan berintegritas dalam membantu klien (badan usaha ataupun perorangan) dalam memenuhi kewajiban perpajakannya secara efektif.";
+  "Kenali AP Consulting, kantor konsultan pajak berizin Kemenkeu & anggota IKPI di Jakarta Barat dan Gading Serpong, dipimpin Andry Phangkawira, BKP.";
 
 useSeoMeta({
   title,
@@ -91,7 +91,7 @@ useHead(() => ({
                 "@type": "Person",
                 name: "Andry Phangkawira, S.E., Ak., BKP.",
                 jobTitle: "Partner & Licensed Tax Consultant",
-                identifier: "KP.C/2026/13625",
+                identifier: licenseNumber.value,
                 sameAs: "https://www.linkedin.com/in/andry-phangkawira/",
                 image: `${config.public.siteUrl}/images/redesign/logo.webp`,
                 alumniOf: "Universitas",

@@ -375,7 +375,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "about.whyChoose.ctaButton": "Start a conversation",
     "about.whyChoose.card1Title": "Licensed & Law-Abiding Practice",
     "about.whyChoose.card1Body":
-      "Registered tax consultants (IKPI) observing the latest Indonesian tax regulations with Practice License No. KP.C/2026/13625.",
+      "Registered tax consultants (IKPI) observing the latest Indonesian tax regulations with Practice License No. {license}.",
     "about.whyChoose.card2Title": "Certified Tax Professionals",
     "about.whyChoose.card2Body":
       "Experienced and certified tax professionals dedicated to assisting corporate and individual clients with up-to-date tax laws.",
@@ -393,8 +393,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "about.people.description":
       "Meet the leadership and professionals behind AP Consulting — bringing hands-on tax experience, clear focus, and a shared commitment to your compliance.",
     "about.people.seeProfile": "See Profile",
-    "about.people.licenseNote":
-      "Practice License No. KP.C/2026/13625 · IKPI Member",
 
     // Services Hero
     "services.hero.eyebrow": "AP CONSULTING · OUR SERVICES",
@@ -995,7 +993,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "about.whyChoose.ctaButton": "Mulai percakapan",
     "about.whyChoose.card1Title": "Praktik Berlisensi & Taat Hukum",
     "about.whyChoose.card1Body":
-      "Konsultan pajak terdaftar (IKPI) yang mematuhi regulasi perpajakan Indonesia terbaru dengan Izin Praktik No. KP.C/2026/13625.",
+      "Konsultan pajak terdaftar (IKPI) yang mematuhi regulasi perpajakan Indonesia terbaru dengan Izin Praktik No. {license}.",
     "about.whyChoose.card2Title": "Tim Profesional Bersertifikat",
     "about.whyChoose.card2Body":
       "Didukung konsultan pajak berpengalaman dan bersertifikat resmi dalam mendampingi kepatuhan klien korporasi maupun perorangan.",
@@ -1013,8 +1011,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "about.people.description":
       "Kenali pimpinan dan tim profesional di balik AP Consulting — menghadirkan pengalaman praktis perpajakan, fokus yang jelas, dan komitmen penuh untuk kepatuhan bisnis Anda.",
     "about.people.seeProfile": "Lihat Profil",
-    "about.people.licenseNote":
-      "Izin Praktik No. KP.C/2026/13625 · Anggota IKPI",
 
     // Services Hero
     "services.hero.eyebrow": "AP CONSULTING · LAYANAN KAMI",

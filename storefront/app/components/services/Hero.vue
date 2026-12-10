@@ -32,7 +32,7 @@
           <h1
             class="animate-hero-title text-[32px] sm:text-5xl lg:text-[56px] font-semibold leading-[1.12] tracking-[-0.03em] text-white"
           >
-            <span class="font-bold">{{ t("services.hero.titleBold") }}</span><br />
+            <span class="font-bold">{{ t("services.hero.titleBold") }}</span> <br />
             <span class="font-bold italic text-[#B9E2FF]">{{
               t("services.hero.titleItalic")
             }}</span>

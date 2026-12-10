@@ -510,7 +510,7 @@
                         </div>
                         <div>
                             <div class="ap-badge-label">Izin Kemenkeu RI</div>
-                            <div class="ap-badge-val">KP.C/2026/13625</div>
+                            <div class="ap-badge-val">{{ rescue(fn () => \App\Models\Setting::getByKey('license_number'), null, false) ?: \App\Models\Setting::DEFAULT_LICENSE_NUMBER }}</div>
                         </div>
                     </div>
 

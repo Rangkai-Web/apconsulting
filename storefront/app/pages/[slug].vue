@@ -266,6 +266,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useLanguage } from "~/composables/useLanguage";
 import { useSeoText } from "~/composables/useSeoText";
+import { useCompanySettings } from "~/composables/useCompanySettings";
 import { getApiBaseUrl, safeUseFetch } from "~/utils/api";
 import { extractFaqsFromHtml } from "~/utils/articles";
 
@@ -273,6 +274,7 @@ const route = useRoute();
 const config = useRuntimeConfig();
 const { currentLocale } = useLanguage();
 const { toSafeJsonLd, toPlainText } = useSeoText();
+const { licenseNumber } = useCompanySettings();
 const siteUrl = (config.public.siteUrl || "https://apconsulting.id")
   .replace(/\/+$/, "")
   .replace("://www.", "://");
@@ -557,6 +559,14 @@ if (!pageData.value) {
   });
 }
 
+// Old site served articles at the root (/coretax-itu-apa). Keep that URL working
+// but give each article one address: 301 to /insight/<slug> instead of a duplicate 200.
+if (pageData.value.isArticle) {
+  const item = articleApiResponse.value?.data;
+  const articleSlug = (Array.isArray(item) ? item[0]?.slug : item?.slug) || slug.value;
+  await navigateTo(`/insight/${articleSlug}`, { redirectCode: 301, replace: true });
+}
+
 const canonicalUrl = computed(() =>
   (pageData.value?.canonicalUrl || `${siteUrl}/${slug.value}`).replace("://www.", "://")
 );
@@ -573,7 +583,7 @@ const fallbackLandingFaqs = computed(() => {
     },
     {
       question: `Apakah AP Consulting memiliki izin resmi sebagai konsultan pajak?`,
-      answer: `Ya. AP Consulting dipimpin oleh Andry Phangkawira, S.E., Ak., BKP. yang memiliki Izin Praktik Konsultan Pajak resmi dari Kementerian Keuangan RI (KP.C/2026/13625) dan merupakan anggota Ikatan Konsultan Pajak Indonesia (IKPI).`,
+      answer: `Ya. AP Consulting dipimpin oleh Andry Phangkawira, S.E., Ak., BKP. yang memiliki Izin Praktik Konsultan Pajak resmi dari Kementerian Keuangan RI (${licenseNumber.value}) dan merupakan anggota Ikatan Konsultan Pajak Indonesia (IKPI).`,
     },
     {
       question: `Bagaimana cara menjadwalkan konsultasi pajak dengan tim AP Consulting?`,
@@ -645,7 +655,7 @@ useHead(() => ({
             founder: {
               "@type": "Person",
               name: "Andry Phangkawira, S.E., Ak., BKP.",
-              identifier: "KP.C/2026/13625",
+              identifier: licenseNumber.value,
             },
             address: [
               {

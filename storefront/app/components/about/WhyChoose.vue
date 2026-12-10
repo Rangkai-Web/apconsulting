@@ -65,7 +65,7 @@
               </h3>
 
               <p class="text-[13.5px] sm:text-[14px] text-[#52687B] leading-[1.65]">
-                {{ t(card.bodyKey) }}
+                {{ t(card.bodyKey).replace("{license}", licenseNumber) }}
               </p>
             </div>
           </div>
@@ -77,8 +77,10 @@
 
 <script setup lang="ts">
 import { useLanguage } from "~/composables/useLanguage";
+import { useCompanySettings } from "~/composables/useCompanySettings";
 
 const { t } = useLanguage();
+const { licenseNumber } = useCompanySettings();
 
 const cards = [
   {

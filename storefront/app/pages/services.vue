@@ -23,9 +23,9 @@ import { useSeoText } from "~/composables/useSeoText";
 const { toSafeJsonLd } = useSeoText();
 const config = useRuntimeConfig();
 const canonicalUrl = `${config.public.siteUrl}/services`;
-const title = "Services — Tax, Payroll Outsourcing & Accounting Services | AP Consulting";
+const title = "Jasa Konsultan Pajak, Payroll & Akuntansi | AP Consulting";
 const description =
-  "Explore AP Consulting's professional services: Tax Services (Compliance, Review, Audit Assistance), Payroll Outsourcing Services, and Accounting Services.";
+  "Jasa konsultan pajak untuk bisnis: tax compliance, penelaahan, pendampingan pemeriksaan pajak, payroll outsourcing, dan akuntansi pajak.";
 
 useSeoMeta({
   title,

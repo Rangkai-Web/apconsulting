@@ -25,6 +25,7 @@ const {
   headOfficeAddress,
   branchOfficeAddress,
   homepageSeo,
+  licenseNumber,
 } = useCompanySettings();
 
 // Comprehensive SEO Metadata from Admin Panel / Fallback
@@ -110,7 +111,7 @@ useHead(() => ({
               "@type": "Person",
               name: "Andry Phangkawira, S.E., Ak., BKP.",
               jobTitle: "Partner & Licensed Tax Consultant",
-              identifier: "KP.C/2026/13625",
+              identifier: licenseNumber.value,
               sameAs: "https://www.linkedin.com/in/andry-phangkawira/",
             },
             memberOf: {

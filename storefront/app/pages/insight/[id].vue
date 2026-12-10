@@ -3,14 +3,26 @@
     <!-- Top Editorial Breadcrumb & Header Band -->
     <section class="bg-[#F4F9FE] border-b border-[#DCE8F5] py-10 sm:py-12 lg:py-14">
       <div class="mx-auto max-w-[880px] px-5 sm:px-6 lg:px-8">
-        <!-- Back Navigation -->
-        <NuxtLink
-          to="/insight"
-          class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0869B2] hover:text-[#06477D] transition-colors"
-        >
-          <span class="transition-transform duration-200 group-hover:-translate-x-1">←</span>
-          <span>{{ t("insight.detail.backLink") }}</span>
-        </NuxtLink>
+        <!-- Breadcrumb (mirrors the BreadcrumbList JSON-LD) -->
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#52687B]">
+            <li>
+              <NuxtLink to="/" class="font-semibold text-[#0869B2] hover:text-[#06477D] transition-colors">
+                {{ currentLocale === "en" ? "Home" : "Beranda" }}
+              </NuxtLink>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <NuxtLink to="/insight" class="font-semibold text-[#0869B2] hover:text-[#06477D] transition-colors">
+                Insight
+              </NuxtLink>
+            </li>
+            <template v-if="article">
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" class="line-clamp-1 max-w-[60ch]">{{ article.title }}</li>
+            </template>
+          </ol>
+        </nav>
 
         <!-- Skeleton Header -->
         <div v-if="pending" class="mt-6 space-y-4 animate-pulse">
@@ -316,6 +328,8 @@ useSeoMeta({
   ogImageAlt: () => article.value?.cover_image_alt || rawPageTitle.value,
   ogUrl: canonicalUrl,
   ogType: "article",
+  articlePublishedTime: () => article.value?.published_at,
+  articleModifiedTime: () => article.value?.updated_at || article.value?.published_at,
   twitterCard: "summary_large_image",
   twitterTitle: rawPageTitle,
   twitterDescription: pageDescription,
