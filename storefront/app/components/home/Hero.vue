@@ -7,6 +7,7 @@
       aria-hidden="true"
       class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       loading="eager"
+      fetchpriority="high"
     />
     <div
       class="absolute inset-0 bg-gradient-to-r from-[#06233D]/96 via-[#083A63]/90 to-[#0869B2]/75 pointer-events-none"
