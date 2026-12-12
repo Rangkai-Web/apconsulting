@@ -14,7 +14,7 @@
             <li aria-hidden="true">/</li>
             <li>
               <NuxtLink to="/article" class="font-semibold text-[#0869B2] hover:text-[#06477D] transition-colors">
-                Insight
+                {{ t("nav.insights") }}
               </NuxtLink>
             </li>
             <template v-if="article">
@@ -287,7 +287,7 @@ const formattedContent = computed(() => {
 });
 
 const rawPageTitle = computed(() => {
-  const base = article.value?.meta_title || article.value?.title || "Insight Detail";
+  const base = article.value?.meta_title || article.value?.title || "Artikel";
   const cleaned = base.replace(/(\s*\|\s*AP Consulting)+$/i, "").trim();
   return `${cleaned} | AP Consulting`;
 });
@@ -296,7 +296,7 @@ const pageDescription = computed(() => {
   if (article.value?.meta_description) {
     return toPlainText(article.value.meta_description, 160);
   }
-  return article.value?.excerpt ? toPlainText(article.value.excerpt, 160) : "AP Consulting Article Insight";
+  return article.value?.excerpt ? toPlainText(article.value.excerpt, 160) : "Artikel pajak AP Consulting";
 });
 
 const pageImage = computed(() =>
@@ -358,7 +358,7 @@ useHead(() => ({
                   {
                     "@type": "ListItem",
                     position: 2,
-                    name: "Insight Pajak",
+                    name: "Artikel Pajak",
                     item: `${siteUrl}/article`,
                   },
                   {

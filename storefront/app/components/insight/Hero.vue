@@ -34,7 +34,7 @@
           <h1
             class="animate-hero-title text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-[-0.03em] text-white"
           >
-            {{ currentLocale === "en" ? "Tax Insights" : "Insight Pajak" }}
+            {{ currentLocale === "en" ? "Tax Articles" : "Artikel Pajak" }}
           </h1>
         </div>
         <p class="text-sm sm:text-[15px] text-[#E1EFFA] max-w-[440px] leading-relaxed">

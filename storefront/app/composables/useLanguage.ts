@@ -28,7 +28,7 @@ const translations: Record<Locale, Record<string, string>> = {
   en: {
     "nav.home": "Home",
     "nav.services": "Services",
-    "nav.insights": "Insights",
+    "nav.insights": "Articles",
     "nav.about": "About",
     "nav.contact": "Contact",
     "nav.consultation": "Consultation",
@@ -556,8 +556,8 @@ const translations: Record<Locale, Record<string, string>> = {
       "An essential guide to discounted cash flows, earnings multiples, and asset valuation in corporate transactions.",
 
     // Insight Detail Content
-    "insight.detail.backLink": "Back to Insights",
-    "insight.detail.exploreMore": "Explore More Insights",
+    "insight.detail.backLink": "Back to Articles",
+    "insight.detail.exploreMore": "Explore More Articles",
     "insight.detail.discussBtn": "Discuss Your Needs",
     "insight.detail.share": "Share",
     "insight.detail.linkCopied": "Link copied to clipboard",
@@ -643,7 +643,7 @@ const translations: Record<Locale, Record<string, string>> = {
   id: {
     "nav.home": "Beranda",
     "nav.services": "Layanan",
-    "nav.insights": "Wawasan",
+    "nav.insights": "Artikel",
     "nav.about": "Tentang Kami",
     "nav.contact": "Kontak",
     "nav.consultation": "Konsultasi",
@@ -1180,8 +1180,8 @@ const translations: Record<Locale, Record<string, string>> = {
       "Panduan penting mengenai arus kas terdiskonto, kelipatan laba, dan valuasi aset dalam transaksi perusahaan.",
 
     // Insight Detail Content
-    "insight.detail.backLink": "Kembali ke Wawasan",
-    "insight.detail.exploreMore": "Jelajahi Wawasan Lainnya",
+    "insight.detail.backLink": "Kembali ke Artikel",
+    "insight.detail.exploreMore": "Jelajahi Artikel Lainnya",
     "insight.detail.discussBtn": "Diskusikan Kebutuhan Anda",
     "insight.detail.share": "Bagikan",
     "insight.detail.linkCopied": "Link berhasil disalin",

@@ -246,7 +246,7 @@
                 </li>
                 <li>
                   <NuxtLink to="/article" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
-                    <span>→</span> Update Regulasi Pajak di Insight
+                    <span>→</span> Update Regulasi Pajak di Artikel
                   </NuxtLink>
                 </li>
               </ul>
@@ -635,7 +635,7 @@ useHead(() => ({
               {
                 "@type": "ListItem",
                 position: 2,
-                name: pageData.value?.isArticle ? "Insight Pajak" : "Layanan",
+                name: pageData.value?.isArticle ? "Artikel Pajak" : "Layanan",
                 item: pageData.value?.isArticle ? `${siteUrl}/article` : `${siteUrl}/service`,
               },
               { "@type": "ListItem", position: 3, name: pageData.value?.breadcrumb || slug.value, item: canonicalUrl.value },

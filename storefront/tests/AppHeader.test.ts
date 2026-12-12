@@ -20,7 +20,7 @@ describe('AppHeader', () => {
     const text = wrapper.text()
     expect(text).toContain('Home')
     expect(text).toContain('Services')
-    expect(text).toContain('Insights')
+    expect(text).toContain('Articles')
     expect(text).toContain('About')
     expect(text).toContain('Contact')
     expect(text).toContain('Consultation')

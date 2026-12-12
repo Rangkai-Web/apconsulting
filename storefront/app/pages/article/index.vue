@@ -15,9 +15,9 @@ const { toSafeJsonLd } = useSeoText();
 const config = useRuntimeConfig();
 const siteUrl = (config.public.siteUrl || "https://apconsulting.id").replace(/\/+$/, "").replace("://www.", "://");
 const canonicalUrl = `${siteUrl}/article`;
-const title = "Insight Pajak & Artikel Perpajakan";
+const title = "Artikel Pajak & Perpajakan";
 const description =
-  "Insight Pajak dari AP Consulting: pembaruan regulasi perpajakan, panduan kepatuhan SPT, praktik akuntansi, dan strategi keuangan bisnis di Indonesia.";
+  "Artikel pajak dari AP Consulting: pembaruan regulasi perpajakan, panduan kepatuhan SPT, praktik akuntansi, dan strategi keuangan bisnis di Indonesia.";
 
 useSeoMeta({
   title,
@@ -57,7 +57,7 @@ useHead({
               {
                 "@type": "ListItem",
                 position: 2,
-                name: "Insight Pajak",
+                name: "Artikel Pajak",
                 item: canonicalUrl,
               },
             ],
