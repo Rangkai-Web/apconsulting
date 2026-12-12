@@ -10,15 +10,11 @@
 import { useSeoText } from "~/composables/useSeoText";
 import { useLanguage } from "~/composables/useLanguage";
 
-definePageMeta({
-  alias: ["/insigth", "/insights"],
-});
-
 const { currentLocale } = useLanguage();
 const { toSafeJsonLd } = useSeoText();
 const config = useRuntimeConfig();
 const siteUrl = (config.public.siteUrl || "https://apconsulting.id").replace(/\/+$/, "").replace("://www.", "://");
-const canonicalUrl = `${siteUrl}/insight`;
+const canonicalUrl = `${siteUrl}/article`;
 const title = "Insight Pajak & Artikel Perpajakan";
 const description =
   "Insight Pajak dari AP Consulting: pembaruan regulasi perpajakan, panduan kepatuhan SPT, praktik akuntansi, dan strategi keuangan bisnis di Indonesia.";

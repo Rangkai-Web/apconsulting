@@ -71,7 +71,7 @@ const insightsList = computed(() => {
         </div>
 
         <NuxtLink
-          to="/insight"
+          to="/article"
           class="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0869B2] hover:text-[#06477D] transition-colors"
         >
           <span>{{ t("home.v3.insights.viewAll") }}</span>
@@ -101,7 +101,7 @@ const insightsList = computed(() => {
         <NuxtLink
           v-for="article in insightsList"
           :key="article.id"
-          :to="`/insight/${article.slug}`"
+          :to="`/article/detail/${article.slug}`"
           class="group bg-white rounded-[2px] border border-[#DCE8F5] overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-[#0869B2]"
         >
           <div>

@@ -111,8 +111,8 @@ const mobileOpen = ref(false);
 
 const navItems = [
   { to: "/", labelKey: "nav.home" },
-  { to: "/insight", labelKey: "nav.insights" },
-  { to: "/services", labelKey: "nav.services" },
+  { to: "/article", labelKey: "nav.insights" },
+  { to: "/service", labelKey: "nav.services" },
   { to: "/about", labelKey: "nav.about" },
   { to: "/contact", labelKey: "nav.contact" },
 ];

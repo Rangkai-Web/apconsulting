@@ -13,7 +13,7 @@
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <NuxtLink to="/insight" class="font-semibold text-[#0869B2] hover:text-[#06477D] transition-colors">
+              <NuxtLink to="/article" class="font-semibold text-[#0869B2] hover:text-[#06477D] transition-colors">
                 Insight
               </NuxtLink>
             </li>
@@ -110,7 +110,7 @@
             }}
           </p>
           <NuxtLink
-            to="/insight"
+            to="/article"
             class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-[#0869B2] hover:bg-[#075997] text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors"
           >
             <span>←</span>
@@ -170,7 +170,7 @@
             class="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
             <NuxtLink
-              to="/insight"
+              to="/article"
               class="group inline-flex items-center gap-2 text-sm font-bold text-[#0869B2] hover:text-[#06477D] transition-colors"
             >
               <span class="transition-transform duration-200 group-hover:-translate-x-1">←</span>
@@ -221,10 +221,6 @@ interface ArticleDetail {
   published_at?: string;
   updated_at?: string;
 }
-
-definePageMeta({
-  alias: ["/insigth/:id", "/insights/:id"],
-});
 
 const { t, currentLocale } = useLanguage();
 const { toSafeJsonLd, toPlainText } = useSeoText();
@@ -314,7 +310,7 @@ const canonicalUrl = computed(() => {
     return article.value.canonical_url.replace("://www.", "://");
   }
   const slug = article.value?.slug || articleId.value;
-  return `${siteUrl}/insight/${slug}`;
+  return `${siteUrl}/article/detail/${slug}`;
 });
 
 const articleFaqs = computed(() => extractFaqsFromHtml(article.value?.content));
@@ -363,7 +359,7 @@ useHead(() => ({
                     "@type": "ListItem",
                     position: 2,
                     name: "Insight Pajak",
-                    item: `${siteUrl}/insight`,
+                    item: `${siteUrl}/article`,
                   },
                   {
                     "@type": "ListItem",

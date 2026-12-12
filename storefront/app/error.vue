@@ -103,6 +103,6 @@ useHead({
 });
 
 const handleGoHome = () => clearError({ redirect: "/" });
-const handleGoServices = () => clearError({ redirect: "/services" });
+const handleGoServices = () => clearError({ redirect: "/service" });
 const handleGoContact = () => clearError({ redirect: "/contact" });
 </script>

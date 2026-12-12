@@ -21,7 +21,7 @@
     <div
       class="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16"
     >
-      <!-- Page Header (Dedicated H1 for /insight) -->
+      <!-- Page Header (Dedicated H1 for /article) -->
       <div
         class="mb-8 sm:mb-10 pb-6 border-b border-white/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
       >
@@ -174,8 +174,8 @@ const featuredArticle = computed(
 );
 const featuredHref = computed(() =>
   featuredArticle.value
-    ? `/insight/${featuredArticle.value.slug}`
-    : "/insight/usaha-baru-buka-harus-langsung-bayar-pajak"
+    ? `/article/detail/${featuredArticle.value.slug}`
+    : "/article/detail/usaha-baru-buka-harus-langsung-bayar-pajak"
 );
 </script>
 

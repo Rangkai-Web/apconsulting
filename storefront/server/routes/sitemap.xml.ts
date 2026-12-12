@@ -44,9 +44,9 @@ export default defineEventHandler(async (event) => {
 
   const entries: SitemapEntry[] = [
     { loc: `${siteUrl}/`, lastmod: today, changefreq: "daily", priority: 1.0 },
-    { loc: `${siteUrl}/services`, lastmod: today, changefreq: "weekly", priority: 0.9 },
+    { loc: `${siteUrl}/service`, lastmod: today, changefreq: "weekly", priority: 0.9 },
     { loc: `${siteUrl}/about`, lastmod: today, changefreq: "monthly", priority: 0.8 },
-    { loc: `${siteUrl}/insight`, lastmod: today, changefreq: "daily", priority: 0.8 },
+    { loc: `${siteUrl}/article`, lastmod: today, changefreq: "daily", priority: 0.8 },
     { loc: `${siteUrl}/contact`, lastmod: today, changefreq: "monthly", priority: 0.8 },
   ];
 
@@ -119,7 +119,7 @@ export default defineEventHandler(async (event) => {
     const slug = (article.slug || article.slug_id || "").trim();
     if (!slug) continue;
     entries.push({
-      loc: `${siteUrl}/insight/${slug}`,
+      loc: `${siteUrl}/article/detail/${slug}`,
       lastmod: toIsoDate(article.updated_at || article.published_at, today),
       changefreq: "monthly",
       priority: 0.7,

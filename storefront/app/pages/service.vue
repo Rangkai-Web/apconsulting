@@ -22,7 +22,7 @@ import { useSeoText } from "~/composables/useSeoText";
 
 const { toSafeJsonLd } = useSeoText();
 const config = useRuntimeConfig();
-const canonicalUrl = `${config.public.siteUrl}/services`;
+const canonicalUrl = `${config.public.siteUrl}/service`;
 const title = "Jasa Konsultan Pajak, Payroll & Akuntansi | AP Consulting";
 const description =
   "Jasa konsultan pajak untuk bisnis: tax compliance, penelaahan, pendampingan pemeriksaan pajak, payroll outsourcing, dan akuntansi pajak.";
@@ -43,8 +43,8 @@ useSeoMeta({
 useHead({
   link: [
     { rel: "canonical", href: canonicalUrl },
-    { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/services` },
-    { rel: "alternate", hreflang: "x-default", href: `${config.public.siteUrl}/services` },
+    { rel: "alternate", hreflang: "id", href: `${config.public.siteUrl}/service` },
+    { rel: "alternate", hreflang: "x-default", href: `${config.public.siteUrl}/service` },
   ],
   script: [
     {

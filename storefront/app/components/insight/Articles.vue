@@ -136,7 +136,7 @@
           <div>
             <!-- Thumbnail + AP Consulting Signature Date Badge -->
             <NuxtLink
-              :to="`/insight/${article.slug}`"
+              :to="`/article/detail/${article.slug}`"
               class="relative block w-full h-[205px] overflow-hidden bg-[#EBF3FA] border-b border-[#DCE8F5]"
             >
               <img
@@ -171,7 +171,7 @@
               <h3
                 class="text-[18px] font-bold leading-[1.35] tracking-[-0.01em] text-[#092F50] group-hover:text-[#0869B2] transition-colors mb-2.5 line-clamp-2"
               >
-                <NuxtLink :to="`/insight/${article.slug}`">
+                <NuxtLink :to="`/article/detail/${article.slug}`">
                   {{ article.title }}
                 </NuxtLink>
               </h3>
@@ -195,7 +195,7 @@
               }}
             </span>
             <NuxtLink
-              :to="`/insight/${article.slug}`"
+              :to="`/article/detail/${article.slug}`"
               class="inline-flex items-center gap-1 font-bold text-[#0869B2] hover:text-[#06477D] transition-colors"
             >
               <span>{{ t("insight.articles.readBtn") }}</span>
@@ -347,7 +347,7 @@ const getPageUrl = (page: number) => {
   if (selectedCategoryKey.value) query.category = selectedCategoryKey.value;
   if (debouncedSearch.value) query.search = debouncedSearch.value;
   if (page > 1) query.page = page;
-  return { path: "/insight", query };
+  return { path: "/article", query };
 };
 
 const categoryList = computed(() => {
@@ -375,14 +375,14 @@ const selectCategory = (apiKey: string) => {
   const query: Record<string, string | number> = {};
   if (apiKey) query.category = apiKey;
   if (debouncedSearch.value) query.search = debouncedSearch.value;
-  router.push({ path: "/insight", query });
+  router.push({ path: "/article", query });
 };
 
 const resetFilters = () => {
   selectedCategoryKey.value = "";
   searchInput.value = "";
   currentPage.value = 1;
-  router.push({ path: "/insight" });
+  router.push({ path: "/article" });
 };
 
 watch(debouncedSearch, (newSearch) => {
@@ -392,7 +392,7 @@ watch(debouncedSearch, (newSearch) => {
     const query: Record<string, string | number> = {};
     if (selectedCategoryKey.value) query.category = selectedCategoryKey.value;
     if (newSearch) query.search = newSearch;
-    router.push({ path: "/insight", query });
+    router.push({ path: "/article", query });
   }
 });
 

@@ -7,7 +7,7 @@
         <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs text-[#52687B]">
           <NuxtLink to="/" class="hover:text-[#0869B2] transition-colors">Beranda</NuxtLink>
           <span>/</span>
-          <NuxtLink to="/services" class="hover:text-[#0869B2] transition-colors">Layanan</NuxtLink>
+          <NuxtLink to="/service" class="hover:text-[#0869B2] transition-colors">Layanan</NuxtLink>
           <span>/</span>
           <span class="text-[#092F50] font-semibold">{{ pageData.breadcrumb || pageData.title }}</span>
         </nav>
@@ -225,27 +225,27 @@
               <h3 class="text-sm font-bold text-[#092F50] uppercase tracking-wide mb-3">Cakupan Layanan Terkait</h3>
               <ul class="space-y-2 text-xs">
                 <li>
-                  <NuxtLink to="/services" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
+                  <NuxtLink to="/service" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
                     <span>→</span> Tax Compliance & Pelaporan SPT
                   </NuxtLink>
                 </li>
                 <li>
-                  <NuxtLink to="/services" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
+                  <NuxtLink to="/service" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
                     <span>→</span> Pendampingan Pemeriksaan Pajak (SP2DK)
                   </NuxtLink>
                 </li>
                 <li>
-                  <NuxtLink to="/services" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
+                  <NuxtLink to="/service" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
                     <span>→</span> Penelaahan Pajak (Tax Review)
                   </NuxtLink>
                 </li>
                 <li>
-                  <NuxtLink to="/services" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
+                  <NuxtLink to="/service" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
                     <span>→</span> Accounting & Bookkeeping Services
                   </NuxtLink>
                 </li>
                 <li>
-                  <NuxtLink to="/insight" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
+                  <NuxtLink to="/article" class="text-[#0869B2] hover:underline flex items-center gap-1.5">
                     <span>→</span> Update Regulasi Pajak di Insight
                   </NuxtLink>
                 </li>
@@ -560,11 +560,11 @@ if (!pageData.value) {
 }
 
 // Old site served articles at the root (/coretax-itu-apa). Keep that URL working
-// but give each article one address: 301 to /insight/<slug> instead of a duplicate 200.
+// but give each article one address: 301 to /article/detail/<slug> instead of a duplicate 200.
 if (pageData.value.isArticle) {
   const item = articleApiResponse.value?.data;
   const articleSlug = (Array.isArray(item) ? item[0]?.slug : item?.slug) || slug.value;
-  await navigateTo(`/insight/${articleSlug}`, { redirectCode: 301, replace: true });
+  await navigateTo(`/article/detail/${articleSlug}`, { redirectCode: 301, replace: true });
 }
 
 const canonicalUrl = computed(() =>
@@ -636,7 +636,7 @@ useHead(() => ({
                 "@type": "ListItem",
                 position: 2,
                 name: pageData.value?.isArticle ? "Insight Pajak" : "Layanan",
-                item: pageData.value?.isArticle ? `${siteUrl}/insight` : `${siteUrl}/services`,
+                item: pageData.value?.isArticle ? `${siteUrl}/article` : `${siteUrl}/service`,
               },
               { "@type": "ListItem", position: 3, name: pageData.value?.breadcrumb || slug.value, item: canonicalUrl.value },
             ],

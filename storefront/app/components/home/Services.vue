@@ -15,7 +15,7 @@
         </div>
 
         <NuxtLink
-          to="/services"
+          to="/service"
           class="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0869B2] hover:text-[#06477D] transition-colors"
         >
           <span>{{ t("home.v3.services.explore") }}</span>
@@ -88,7 +88,7 @@ const services = computed(() => {
     title: isEn ? (cat.name_en || cat.name_id) : (cat.name_id || cat.name_en),
     description: isEn ? (cat.description_en || cat.description_id || "") : (cat.description_id || cat.description_en || ""),
     icon: defaultIcons[idx % defaultIcons.length],
-    href: `/services#${defaultAnchors[idx] || "service-" + cat.id}`,
+    href: `/service#${defaultAnchors[idx] || "service-" + cat.id}`,
   }));
 });
 </script>

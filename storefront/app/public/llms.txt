@@ -39,7 +39,7 @@
 
 ## Halaman Utama
 - [Beranda](https://apconsulting.id/)
-- [Layanan](https://apconsulting.id/services): Penjelasan lengkap lingkup kerja 3 pilar layanan.
+- [Layanan](https://apconsulting.id/service): Penjelasan lengkap lingkup kerja 3 pilar layanan.
 - [Tentang Kami](https://apconsulting.id/about): Profil kantor, nilai integritas, keunggulan, dan profil konsultan.
-- [Insights & Artikel](https://apconsulting.id/insight): Edukasi dan pembaruan regulasi perpajakan dan akuntansi terkini.
+- [Insights & Artikel](https://apconsulting.id/article): Edukasi dan pembaruan regulasi perpajakan dan akuntansi terkini.
 - [Kontak & Konsultasi](https://apconsulting.id/contact): Formulir konsultasi, WhatsApp, dan alamat kantor.

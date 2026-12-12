@@ -231,7 +231,7 @@ class ServiceCategoryResource extends Resource
                     ->label('Lihat di Web')
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->color('gray')
-                    ->url(fn (): string => url('/services'))
+                    ->url(fn (): string => rtrim(config('app.frontend_url', env('FRONTEND_URL', 'https://apconsulting.id')), '/') . '/service')
                     ->openUrlInNewTab()
                     ->visible(fn (ServiceCategory $record): bool => (bool) $record->is_active),
 

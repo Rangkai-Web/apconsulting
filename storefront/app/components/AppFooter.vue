@@ -66,14 +66,14 @@
           </li>
           <li>
             <NuxtLink
-              to="/services"
+              to="/service"
               class="hover:text-white transition-colors"
               >{{ t("nav.services") }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
-              to="/insight"
+              to="/article"
               class="hover:text-white transition-colors"
               >{{ t("nav.insights") }}</NuxtLink
             >
@@ -319,7 +319,7 @@ const footerServices = computed(() => {
       .map((cat, idx) => ({
         id: `service-${cat.id}`,
         label: isEn ? cat.name_en || cat.name_id : cat.name_id || cat.name_en,
-        href: `/services#${defaultAnchors[idx] || "service-" + cat.id}`,
+        href: `/service#${defaultAnchors[idx] || "service-" + cat.id}`,
       }));
   }
   return [];

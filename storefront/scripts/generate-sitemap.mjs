@@ -93,7 +93,7 @@ async function main() {
       priority: 1.0,
     },
     {
-      loc: `${siteUrl}/services`,
+      loc: `${siteUrl}/service`,
       lastmod: today,
       changefreq: "weekly",
       priority: 0.9,
@@ -105,7 +105,7 @@ async function main() {
       priority: 0.8,
     },
     {
-      loc: `${siteUrl}/insight`,
+      loc: `${siteUrl}/article`,
       lastmod: today,
       changefreq: "daily",
       priority: 0.8,
@@ -174,7 +174,7 @@ async function main() {
   }
 
   const articleRoutes = articleIdentifiers.map((id) => ({
-    loc: `${siteUrl}/insight/${id}`,
+    loc: `${siteUrl}/article/detail/${id}`,
     lastmod: today,
     changefreq: "monthly",
     priority: 0.7,

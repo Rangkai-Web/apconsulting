@@ -79,10 +79,14 @@ class ArticleResource extends Resource
 
                                         TextInput::make('slug_id')
                                             ->label('Slug URL (ID)')
-                                            ->prefix('insight/')
+                                            ->prefix('article/detail/')
                                             ->helperText('URL ramah mesin pencari (SEO). Digenerate otomatis dari judul.')
                                             ->required()
                                             ->maxLength(255)
+                                            ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
+                                            ->validationMessages([
+                                                'regex' => 'Slug hanya boleh huruf kecil, angka, dan tanda hubung tunggal (contoh: coretax-itu-apa).',
+                                            ])
                                             ->unique(ignoreRecord: true),
 
                                         Select::make('category_id')
@@ -152,9 +156,13 @@ class ArticleResource extends Resource
 
                                         TextInput::make('slug_en')
                                             ->label('Slug URL (EN)')
-                                            ->prefix('en/insight/')
+                                            ->prefix('article/detail/')
                                             ->helperText('Permanent URL for English version.')
                                             ->maxLength(255)
+                                            ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
+                                            ->validationMessages([
+                                                'regex' => 'Slug hanya boleh huruf kecil, angka, dan tanda hubung tunggal (contoh: coretax-itu-apa).',
+                                            ])
                                             ->unique(ignoreRecord: true),
 
                                         Select::make('category_en')
@@ -263,7 +271,7 @@ class ArticleResource extends Resource
                             ->schema([
                                 TextInput::make('canonical_url')
                                     ->label('Custom Canonical URL')
-                                    ->placeholder('https://apconsulting.id/insight/original-slug')
+                                    ->placeholder('https://apconsulting.id/article/detail/original-slug')
                                     ->url()
                                     ->helperText('Kosongkan untuk canonical otomatis ke URL artikel ini. Isi hanya jika artikel ini dipublikasikan ulang dari sumber luar.'),
                             ]),
@@ -371,7 +379,7 @@ class ArticleResource extends Resource
                     ->color('gray')
                     ->url(function (Article $record): string {
                         $frontendUrl = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'https://apconsulting.id')), '/');
-                        return $frontendUrl . '/insight/' . ($record->slug_id ?: $record->id);
+                        return $frontendUrl . '/article/detail/' . ($record->slug_id ?: $record->id);
                     })
                     ->openUrlInNewTab()
                     ->visible(fn (Article $record): bool => (bool) $record->is_published),
